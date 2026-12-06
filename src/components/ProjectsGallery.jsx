@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ZoomIn, X, ChevronLeft, ChevronRight, Wrench, Users } from 'lucide-react';
+import { ZoomIn, X, ChevronLeft, ChevronRight, Users, ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import { assetUrl } from '../utils/asset';
 import ProjectBlueprintSvg from './ProjectBlueprintSvg';
@@ -36,22 +36,19 @@ export default function ProjectsGallery({ activeSkill }) {
   };
 
   return (
-    <section id="projects" className="py-20 border-b border-slate-200/80 dark:border-slate-800/80 lab-grid-bg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-2 max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-            <Wrench className="w-3.5 h-3.5" />
-            <span>3D CAD Assemblies, Prototypes &amp; Technical Blueprints</span>
+    <section id="projects" className="py-14 border-b border-zinc-200 dark:border-white/[0.08] lab-grid-bg">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="space-y-1">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+            Hardware &amp; Engineering · Click any project to inspect CAD, specs &amp; team attribution
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
             Hardware, CAD &amp; Systems Gallery
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Click any card to inspect SolidWorks models, prototype builds, schematics, and explicit team/lab hardware ownership notes.
-          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Minimalist Gallery Grid (Details, Specs & Attribution open in Modal) */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((proj) => {
             const hasImg = proj.images && proj.images.length > 0;
             const isHighlighted =
@@ -72,79 +69,68 @@ export default function ProjectsGallery({ activeSkill }) {
                     openModal(proj);
                   }
                 }}
-                className={`group cursor-pointer rounded-2xl border bg-white dark:bg-[#1e293b] overflow-hidden flex flex-col transition hover:shadow-xl ${
+                className={`group cursor-pointer rounded-xl border bg-white dark:bg-[#09090c] overflow-hidden flex flex-col transition ${
                   isHighlighted
                     ? 'border-sky-500 ring-2 ring-sky-500/30'
                     : isDimmed
-                    ? 'opacity-60 border-slate-200/80 dark:border-slate-800'
-                    : 'border-slate-200/90 dark:border-slate-700/80 hover:border-sky-500/50'
+                    ? 'opacity-45 border-zinc-200 dark:border-white/[0.07]'
+                    : 'border-zinc-200 dark:border-white/[0.09] hover:border-zinc-400 dark:hover:border-white/25'
                 }`}
               >
-                <div className="relative h-48 bg-slate-900 overflow-hidden border-b border-slate-200 dark:border-slate-700/70">
+                <div className="relative h-36 bg-black overflow-hidden border-b border-zinc-200 dark:border-white/[0.07]">
                   {hasImg ? (
                     <>
                       <img
                         src={assetUrl(proj.images[0].src)}
                         alt={proj.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500"
                       />
-                      <div className="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-950/75 text-white text-[11px] font-mono flex items-center gap-1 backdrop-blur-sm">
+                      <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-zinc-200 text-[10px] font-mono flex items-center gap-1 border border-white/10">
                         <ZoomIn className="w-3 h-3 text-sky-400" />
-                        <span>{proj.images.length} {proj.images.length === 1 ? 'view' : 'views'}</span>
+                        <span>{proj.images.length}</span>
                       </div>
                     </>
                   ) : (
                     <ProjectBlueprintSvg type={proj.blueprintType} className="w-full h-full object-cover" />
                   )}
-                  <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                    {isHighlighted && (
-                      <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500 text-slate-950">
-                        Match: {activeSkill}
-                      </span>
-                    )}
-                  </div>
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-slate-950/80 text-sky-300 border border-white/10 backdrop-blur-sm">
+                  <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-zinc-200 border border-white/10">
                       {proj.category}
                     </span>
+                    {isHighlighted && (
+                      <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500 text-zinc-950">
+                        {activeSkill}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{proj.period}</div>
-                    {proj.roleBadge && (
-                      <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
-                          isTeam
-                            ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30'
-                            : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
-                        }`}
-                      >
-                        {proj.roleBadge}
-                      </span>
-                    )}
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                      <span>{proj.period}</span>
+                      {proj.roleBadge && (
+                        <span
+                          className={`px-1.5 py-0.5 rounded border truncate max-w-[165px] ${
+                            isTeam
+                              ? 'border-amber-500/30 text-amber-600 dark:text-amber-300 bg-amber-500/10'
+                              : 'border-white/10 text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-white/[0.04]'
+                          }`}
+                        >
+                          {proj.roleBadge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-1.5 font-display font-semibold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition leading-snug">
+                      {proj.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-1.5 font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
-                    {proj.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
-                    {proj.summary}
-                  </p>
-                  {proj.ownershipNote && (
-                    <p className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/70 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
-                      {proj.ownershipNote}
-                    </p>
-                  )}
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {proj.specs.map((spec) => (
-                      <span
-                        key={spec}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
-                      >
-                        {spec}
-                      </span>
-                    ))}
+
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 dark:text-zinc-500 pt-2 border-t border-zinc-100 dark:border-white/[0.05]">
+                    <span className="truncate">{proj.specs[0]}</span>
+                    <span className="inline-flex items-center gap-0.5 text-zinc-600 dark:text-zinc-300 group-hover:text-sky-400 shrink-0">
+                      Inspect <ArrowUpRight className="w-3 h-3" />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -153,38 +139,38 @@ export default function ProjectsGallery({ activeSkill }) {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (Houses All Project Details, Attribution & Specs) */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           onClick={() => setSelectedProject(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl max-h-[90vh] rounded-2xl border border-slate-700 bg-white dark:bg-[#0f172a] overflow-hidden flex flex-col shadow-2xl"
+            className="w-full max-w-4xl max-h-[90vh] rounded-2xl border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#08080a] overflow-hidden flex flex-col shadow-2xl"
           >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] flex items-center justify-between gap-4">
+            <div className="px-5 py-4 border-b border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] flex items-center justify-between gap-4">
               <div>
                 <div className="font-mono text-xs text-sky-600 dark:text-sky-400">
                   {selectedProject.category} · {selectedProject.period}
                 </div>
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                <h3 className="font-display font-bold text-base sm:text-lg text-zinc-900 dark:text-white">
                   {selectedProject.title}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                className="p-2 rounded-lg border border-zinc-300 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-5 overflow-y-auto space-y-5">
               {selectedProject.images.length > 0 ? (
                 <div className="space-y-3">
-                  <div className="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                  <div className="relative rounded-xl overflow-hidden bg-black border border-white/10">
                     <img
                       src={assetUrl(selectedProject.images[imgIndex].src)}
                       alt={selectedProject.images[imgIndex].caption}
@@ -197,21 +183,21 @@ export default function ProjectsGallery({ activeSkill }) {
                             setImgIndex((i) => (i - 1 + selectedProject.images.length) % selectedProject.images.length)
                           }
                           aria-label="Previous image"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 text-white hover:bg-sky-500 hover:text-slate-950 transition"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-white border border-white/15 hover:bg-sky-500 hover:text-black transition"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button
                           onClick={() => setImgIndex((i) => (i + 1) % selectedProject.images.length)}
                           aria-label="Next image"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 text-white hover:bg-sky-500 hover:text-slate-950 transition"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-white border border-white/15 hover:bg-sky-500 hover:text-black transition"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </button>
                       </>
                     )}
                   </div>
-                  <p className="text-xs font-mono text-center text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-mono text-center text-zinc-500 dark:text-zinc-400">
                     [{imgIndex + 1}/{selectedProject.images.length}] {selectedProject.images[imgIndex].caption}
                   </p>
                   {selectedProject.images.length > 1 && (
@@ -221,7 +207,7 @@ export default function ProjectsGallery({ activeSkill }) {
                           key={im.src}
                           onClick={() => setImgIndex(idx)}
                           className={`w-16 h-11 rounded-lg overflow-hidden border-2 transition ${
-                            idx === imgIndex ? 'border-sky-500' : 'border-transparent opacity-60 hover:opacity-100'
+                            idx === imgIndex ? 'border-sky-400' : 'border-transparent opacity-55 hover:opacity-100'
                           }`}
                         >
                           <img src={assetUrl(im.src)} alt="" className="w-full h-full object-cover" />
@@ -231,14 +217,14 @@ export default function ProjectsGallery({ activeSkill }) {
                   )}
                 </div>
               ) : (
-                <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+                <div className="rounded-xl overflow-hidden border border-white/10 bg-black">
                   <ProjectBlueprintSvg type={selectedProject.blueprintType} className="w-full max-h-[300px]" />
                 </div>
               )}
 
               {selectedProject.ownershipNote && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-slate-700 dark:text-slate-200 flex items-start gap-2.5 leading-relaxed">
-                  <Users className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-zinc-700 dark:text-zinc-200 flex items-start gap-2.5 leading-relaxed">
+                  <Users className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-mono uppercase text-[11px] block text-amber-700 dark:text-amber-300 mb-0.5">
                       Role, Collaborators &amp; Hardware Boundary
@@ -248,13 +234,13 @@ export default function ProjectsGallery({ activeSkill }) {
                 </div>
               )}
 
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{selectedProject.summary}</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{selectedProject.summary}</p>
 
               <div className="flex flex-wrap gap-2">
                 {selectedProject.specs.map((sp) => (
                   <span
                     key={sp}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25"
+                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10"
                   >
                     {sp}
                   </span>

@@ -1,19 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Linkedin, GraduationCap, Mail, FileDown, MapPin, Sparkles, ArrowDownRight, Copy, Check } from 'lucide-react';
+import { Github, Linkedin, GraduationCap, Mail, FileDown, MapPin, Copy, Check, ArrowDown } from 'lucide-react';
 import { profile, heroStats } from '../data/portfolioData';
 import { assetUrl } from '../utils/asset';
 
-const ACCENT_MAP = {
-  emerald: 'text-emerald-500 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-  sky: 'text-sky-500 dark:text-sky-400 border-sky-500/30 bg-sky-500/10',
-  amber: 'text-amber-500 dark:text-amber-400 border-amber-500/30 bg-amber-500/10',
-  rose: 'text-rose-500 dark:text-rose-400 border-rose-500/30 bg-rose-500/10',
+const DOT_COLOR = {
+  emerald: 'bg-emerald-400',
+  sky: 'bg-sky-400',
+  amber: 'bg-amber-400',
+  rose: 'bg-rose-400',
 };
 
 export default function HeroCanvas({ darkMode }) {
   const canvasRef = useRef(null);
-  const mouseRef = useRef({ x: 0.65, y: 0.45, active: false });
+  const mouseRef = useRef({ x: 0.68, y: 0.44, active: false });
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedStat, setSelectedStat] = useState(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -35,22 +36,21 @@ export default function HeroCanvas({ darkMode }) {
     window.addEventListener('resize', resize);
 
     const drawFrame = () => {
-      if (!reducedMotion) t += 0.015;
+      if (!reducedMotion) t += 0.012;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
 
-      // Three magnetic dipoles inspired by prior implanted FDP, FCR, and FDS tags
-      const mx = mouseRef.current.active ? mouseRef.current.x * w : w * 0.72;
-      const my = mouseRef.current.active ? mouseRef.current.y * h : h * 0.48;
+      const mx = mouseRef.current.active ? mouseRef.current.x * w : w * 0.74;
+      const my = mouseRef.current.active ? mouseRef.current.y * h : h * 0.45;
 
       const dipoles = [
-        { x: mx - 68 + Math.sin(t) * 18, y: my - 36 + Math.cos(t * 0.8) * 10, angle: 0.25 },
-        { x: mx + 12 + Math.cos(t * 1.1) * 20, y: my + 12 + Math.sin(t * 0.9) * 10, angle: -0.2 },
-        { x: mx + 72 + Math.sin(t * 0.7 + 1) * 16, y: my - 18 + Math.cos(t * 1.2) * 12, angle: 0.5 },
+        { x: mx - 64 + Math.sin(t) * 16, y: my - 32 + Math.cos(t * 0.8) * 9, angle: 0.25 },
+        { x: mx + 10 + Math.cos(t * 1.1) * 18, y: my + 12 + Math.sin(t * 0.9) * 9, angle: -0.2 },
+        { x: mx + 68 + Math.sin(t * 0.7 + 1) * 14, y: my - 16 + Math.cos(t * 1.2) * 10, angle: 0.5 },
       ];
 
-      const spacing = 36;
+      const spacing = 40;
       const cols = Math.ceil(w / spacing);
       const rows = Math.ceil(h / spacing);
 
@@ -64,7 +64,7 @@ export default function HeroCanvas({ darkMode }) {
           for (const d of dipoles) {
             const dx = px - d.x;
             const dy = py - d.y;
-            const r2 = dx * dx + dy * dy + 900;
+            const r2 = dx * dx + dy * dy + 950;
             const r5 = Math.pow(r2, 2.5);
             const mxDir = Math.cos(d.angle);
             const myDir = Math.sin(d.angle);
@@ -74,40 +74,33 @@ export default function HeroCanvas({ darkMode }) {
           }
 
           const mag = Math.hypot(bx, by);
-          const norm = Math.min(1, mag * 650000);
+          const norm = Math.min(1, mag * 620000);
           const angle = Math.atan2(by, bx);
-          const len = 7 + norm * 12;
+          const len = 6 + norm * 10;
 
-          const alpha = darkMode ? 0.08 + norm * 0.42 : 0.07 + norm * 0.28;
+          const alpha = darkMode ? 0.045 + norm * 0.34 : 0.05 + norm * 0.24;
           ctx.strokeStyle =
-            norm > 0.45
+            norm > 0.48
               ? `rgba(56, 189, 248, ${alpha})`
               : darkMode
-              ? `rgba(148, 163, 184, ${alpha})`
-              : `rgba(71, 85, 105, ${alpha})`;
-          ctx.lineWidth = 1.15;
+              ? `rgba(255, 255, 255, ${alpha})`
+              : `rgba(24, 24, 27, ${alpha})`;
+          ctx.lineWidth = 1;
 
           ctx.beginPath();
           ctx.moveTo(px - Math.cos(angle) * len * 0.5, py - Math.sin(angle) * len * 0.5);
           ctx.lineTo(px + Math.cos(angle) * len * 0.5, py + Math.sin(angle) * len * 0.5);
           ctx.stroke();
-
-          if (norm > 0.35) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${alpha * 0.9})`;
-            ctx.beginPath();
-            ctx.arc(px + Math.cos(angle) * len * 0.5, py + Math.sin(angle) * len * 0.5, 1.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
         }
       }
 
       dipoles.forEach((d, idx) => {
-        const grad = ctx.createRadialGradient(d.x, d.y, 2, d.x, d.y, 38);
-        grad.addColorStop(0, idx === 1 ? 'rgba(245, 158, 11, 0.28)' : 'rgba(56, 189, 248, 0.32)');
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        const grad = ctx.createRadialGradient(d.x, d.y, 2, d.x, d.y, 44);
+        grad.addColorStop(0, idx === 1 ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.16)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, 38, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, 44, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -138,7 +131,7 @@ export default function HeroCanvas({ darkMode }) {
 
   const socialButtons = [
     { label: 'GitHub', href: profile.links.github, icon: Github },
-    { label: 'Google Scholar', href: profile.links.scholar, icon: GraduationCap },
+    { label: 'Scholar', href: profile.links.scholar, icon: GraduationCap },
     { label: 'LinkedIn', href: profile.links.linkedin, icon: Linkedin },
     { label: 'Email', href: `mailto:${profile.email}`, icon: Mail },
   ].filter((item) => Boolean(item.href));
@@ -150,93 +143,58 @@ export default function HeroCanvas({ darkMode }) {
       onMouseLeave={() => {
         mouseRef.current.active = false;
       }}
-      className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80"
+      className="relative overflow-hidden border-b border-zinc-200 dark:border-white/[0.08]"
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Interactive Research Portfolio · Move cursor to perturb KMG dipole field</span>
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-16 sm:pb-16">
+        <div className="grid lg:grid-cols-12 gap-8 items-center">
+          {/* Left CV Identity Block */}
+          <div className="lg:col-span-8 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>{profile.university} · FUMCARE Lab · {profile.location}</span>
             </div>
 
-            <div className="flex items-center gap-4">
-              {profile.avatarUrl && (
-                <img
-                  src={assetUrl(profile.avatarUrl)}
-                  alt={profile.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-sky-500/40 shadow-lg"
-                />
-              )}
-              <div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
-                  {profile.name}
-                </h1>
-                <p className="mt-1.5 text-base sm:text-lg font-medium text-sky-600 dark:text-sky-400">
-                  {profile.role}
-                </p>
-              </div>
+            <div>
+              <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-zinc-900 dark:text-white">
+                {profile.name}
+              </h1>
+              <p className="mt-1.5 text-sm sm:text-base font-medium text-sky-600 dark:text-sky-400">
+                {profile.role}
+              </p>
             </div>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
               {profile.tagline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-sky-500" />
-                {profile.university} · {profile.location}
-              </span>
-              <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
-              <span>FUMCARE Lab</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href="#thesis"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-500 text-slate-950 hover:bg-sky-400 shadow-lg shadow-sky-500/20 transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition"
               >
-                <span>Explore Interactive Thesis Labs</span>
-                <ArrowDownRight className="w-4 h-4" />
+                <span>Explore Labs</span>
+                <ArrowDown className="w-3.5 h-3.5" />
               </a>
               <a
                 href={assetUrl(profile.cvUrl)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-800/85 text-slate-800 dark:text-slate-100 hover:border-sky-500/60 transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-white/15 bg-white/80 dark:bg-zinc-950/90 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 dark:hover:border-white/35 transition"
               >
-                <FileDown className="w-4 h-4" />
+                <FileDown className="w-3.5 h-3.5" />
                 <span>Download CV</span>
               </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              {socialButtons.map((btn) => {
-                const Icon = btn.icon;
-                return (
-                  <a
-                    key={btn.label}
-                    href={btn.href}
-                    target={btn.href.startsWith('http') ? '_blank' : undefined}
-                    rel={btn.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700/80 bg-white/75 dark:bg-slate-800/75 text-slate-700 dark:text-slate-200 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition"
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{btn.label}</span>
-                  </a>
-                );
-              })}
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-700/80 bg-white/75 dark:bg-slate-800/75 text-slate-600 dark:text-slate-300 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-zinc-950/80 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/30 transition"
                 title={profile.email}
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
                     <span className="text-emerald-600 dark:text-emerald-400">Email Copied</span>
                   </>
                 ) : (
@@ -247,68 +205,94 @@ export default function HeroCanvas({ darkMode }) {
                 )}
               </button>
             </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {socialButtons.map((btn) => {
+                const Icon = btn.icon;
+                return (
+                  <a
+                    key={btn.label}
+                    href={btn.href}
+                    target={btn.href.startsWith('http') ? '_blank' : undefined}
+                    rel={btn.href.startsWith('http') ? 'noreferrer' : undefined}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{btn.label}</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-white/90 dark:bg-[#1e293b]/90 backdrop-blur-md p-4 shadow-xl">
-              <div className="flex items-center justify-between mb-3 gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  EMK Socket · Integrated Thesis Platform
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  80 KMG + 8 sEMG + 3 IMU
-                </span>
-              </div>
-              <div className="rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700">
+          {/* Compact Obsidian Hardware Preview */}
+          <div className="lg:col-span-4">
+            <div className="rounded-xl border border-zinc-200 dark:border-white/[0.1] bg-white/90 dark:bg-[#0a0a0d]/95 p-2.5 shadow-2xl">
+              <div className="rounded-lg overflow-hidden bg-black border border-zinc-200 dark:border-white/[0.06]">
                 <img
                   src={assetUrl('images/emk-socket-photos.jpg')}
                   alt="ElectroMyoKinetic prosthetic socket and integrated FUM Hand v3"
-                  className="w-full h-52 sm:h-60 object-cover hover:scale-[1.02] transition duration-500"
+                  className="w-full h-40 object-cover opacity-95 hover:scale-[1.02] transition duration-500"
                 />
               </div>
-              <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 font-mono">
-                <span>Custom 3D-Scanned Chassis &amp; BIOMEC Probes</span>
-                <span className="text-slate-400">+ Lab FUM Hand v3</span>
+              <div className="mt-2 px-1 flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                <span className="truncate">EMK Socket + Lab FUM Hand v3</span>
+                <span className="text-sky-600 dark:text-sky-400 shrink-0">0.21 ms PC Infer</span>
               </div>
-              <div className="mt-2.5 grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
-                <div className="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2 py-2 border border-slate-200/70 dark:border-slate-700/60">
-                  <div className="text-sky-600 dark:text-sky-400 font-semibold">300 Hz</div>
-                  <div className="text-slate-500 dark:text-slate-400 text-[10px]">CAN-FD KMG</div>
-                </div>
-                <div className="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2 py-2 border border-slate-200/70 dark:border-slate-700/60">
-                  <div className="text-amber-600 dark:text-amber-400 font-semibold">1000 Hz</div>
-                  <div className="text-slate-500 dark:text-slate-400 text-[10px]">Dry sEMG</div>
-                </div>
-                <div className="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-2 py-2 border border-slate-200/70 dark:border-slate-700/60">
-                  <div className="text-emerald-600 dark:text-emerald-400 font-semibold">0.21 ms</div>
-                  <div className="text-slate-500 dark:text-slate-400 text-[10px]">PC Model Infer</div>
-                </div>
+              <div className="mt-1 px-1 flex items-center justify-between font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                <span>80 KMG (300 Hz)</span>
+                <span>8 sEMG (1 kHz)</span>
+                <span>3 IMUs</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Impact Telemetry Strip */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {heroStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#1e293b]/85 backdrop-blur-sm p-5 hover:border-sky-500/40 transition"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                  {stat.value}
-                </span>
-                <span className={`font-mono text-[11px] px-2 py-0.5 rounded-md border ${ACCENT_MAP[stat.accent]}`}>
-                  {stat.unit}
-                </span>
-              </div>
-              <div className="mt-2 font-semibold text-sm text-slate-800 dark:text-slate-100">{stat.label}</div>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{stat.detail}</p>
-            </div>
-          ))}
+        {/* Minimalist CV Key Metrics Strip (Details on click) */}
+        <div className="mt-9 rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-white/85 dark:bg-[#09090c]/90 backdrop-blur-md divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-white/[0.07] grid grid-cols-2 sm:grid-cols-4">
+          {heroStats.map((stat, idx) => {
+            const active = selectedStat === idx;
+            return (
+              <button
+                key={stat.label}
+                type="button"
+                onClick={() => setSelectedStat(active ? null : idx)}
+                className={`text-left px-4 py-3 transition hover:bg-zinc-100/70 dark:hover:bg-white/[0.03] ${
+                  active ? 'bg-zinc-100/80 dark:bg-white/[0.04]' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white">
+                    {stat.value}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                    <span className={`w-1.5 h-1.5 rounded-full ${DOT_COLOR[stat.accent]}`} />
+                    {stat.unit}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 truncate">
+                  {stat.label}
+                </div>
+              </button>
+            );
+          })}
         </div>
+
+        {selectedStat !== null && heroStats[selectedStat] && (
+          <div className="mt-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0b0b0f] text-xs text-zinc-600 dark:text-zinc-300 flex items-center justify-between gap-3">
+            <span>
+              <strong className="font-mono text-zinc-900 dark:text-white">{heroStats[selectedStat].label}: </strong>
+              {heroStats[selectedStat].detail}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedStat(null)}
+              className="font-mono text-[10px] text-zinc-400 hover:text-zinc-200 shrink-0"
+            >
+              Close
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

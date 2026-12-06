@@ -81,8 +81,8 @@ export default function ThesisPillar3Lab() {
               onClick={() => setLens(t.id)}
               className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition ${
                 lens === t.id
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700'
+                  ? 'bg-amber-500 text-zinc-950'
+                  : 'bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-white/[0.12]'
               }`}
             >
               {t.label}
@@ -94,8 +94,8 @@ export default function ThesisPillar3Lab() {
       {lens === 'somfnn' && (
         <div className="grid lg:grid-cols-12 gap-5">
           {/* 11-Condition Selector */}
-          <div className="lg:col-span-4 space-y-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] p-4">
-            <div className="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400">
+          <div className="lg:col-span-4 space-y-3 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4">
+            <div className="font-mono text-[11px] uppercase text-zinc-500 dark:text-zinc-400">
               Select Condition (18,974 Test Windows)
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -105,8 +105,8 @@ export default function ThesisPillar3Lab() {
                   onClick={() => setCondId(c.id)}
                   className={`px-2.5 py-2 rounded-lg text-xs font-mono border text-left transition ${
                     condId === c.id
-                      ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-500/50'
+                      ? 'bg-amber-500 text-zinc-950 border-amber-500 font-bold'
+                      : 'bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.12] hover:border-amber-500/50'
                   }`}
                 >
                   <div className="truncate">{c.label}</div>
@@ -114,7 +114,7 @@ export default function ThesisPillar3Lab() {
                 </button>
               ))}
             </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div className="rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12] p-3 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
               {cond.note}
             </div>
           </div>
@@ -122,10 +122,10 @@ export default function ThesisPillar3Lab() {
           {/* 6-Axis Radar + Cascaded (4,2) 8-Path Visualizer */}
           <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
             {/* Radar SVG */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-4 text-slate-100 flex flex-col items-center">
+            <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-4 text-zinc-100 flex flex-col items-center">
               <div className="w-full flex justify-between text-xs font-mono mb-1">
                 <span className="text-amber-400 font-bold">{cond.label} Fingerprint</span>
-                <span className="text-slate-400">Normalized %</span>
+                <span className="text-zinc-400">Normalized %</span>
               </div>
               <svg viewBox="0 0 300 280" className="w-full max-w-[290px]">
                 {[25, 50, 75, 100].map((ring) => (
@@ -175,7 +175,7 @@ export default function ThesisPillar3Lab() {
             </div>
 
             {/* Cascaded 4 x 2 = 8 Composite Paths */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-4 text-slate-100 flex flex-col justify-between">
+            <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-4 text-zinc-100 flex flex-col justify-between">
               <div className="flex justify-between text-xs font-mono">
                 <span className="text-sky-400 font-bold">Cascaded (4,2) -&gt; 8 Paths</span>
                 <span className="text-emerald-400">880 Params · 0.21 ms PC Infer</span>
@@ -238,7 +238,7 @@ export default function ThesisPillar3Lab() {
                 ))}
               </svg>
 
-              <p className="text-[11px] font-mono text-slate-400 leading-relaxed">
+              <p className="text-[11px] font-mono text-zinc-400 leading-relaxed">
                 Avoids ANFIS grid explosion (2<sup>16</sup> = 65,536 rules) via self-organizing clustering: only 6 stored nodes expand into 8 Cartesian product pathways (Λ<sub>ij</sub> = λ<sub>i</sub><sup>1</sup> · λ<sub>j</sub><sup>2</sup>). DBN folds analytically into W<sub>fold</sub> for zero inference overhead.
               </p>
             </div>
@@ -248,9 +248,9 @@ export default function ThesisPillar3Lab() {
 
       {lens === 'ig' && (
         <div className="grid lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] p-5 space-y-4">
+          <div className="lg:col-span-8 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
                 <Eye className="w-4 h-4 text-sky-500" />
                 MLP Integrated Gradients (135 Dev Windows, 100-node Gauss-Legendre)
               </h4>
@@ -260,46 +260,46 @@ export default function ThesisPillar3Lab() {
             <div className="space-y-2.5">
               {STRIP_IG.map((row) => (
                 <div key={row.strip} className="grid grid-cols-12 items-center gap-2 font-mono text-xs">
-                  <span className="col-span-1 font-bold text-slate-800 dark:text-slate-200">{row.strip}</span>
+                  <span className="col-span-1 font-bold text-slate-800 dark:text-zinc-200">{row.strip}</span>
                   <div className="col-span-6 flex items-center gap-2">
-                    <div className="flex-1 h-3 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className="flex-1 h-3 rounded bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
                       <div className="h-full bg-sky-500" style={{ width: `${(row.ig / 24) * 100}%` }} />
                     </div>
                     <span className="w-12 text-right text-sky-600 dark:text-sky-400">{row.ig.toFixed(1)}</span>
                   </div>
                   <div className="col-span-5 flex items-center gap-2">
-                    <div className="flex-1 h-3 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div className="flex-1 h-3 rounded bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
                       <div className="h-full bg-amber-500" style={{ width: `${(row.drop / 5.5) * 100}%` }} />
                     </div>
                     <span className="w-12 text-right text-amber-600 dark:text-amber-400">-{row.drop.toFixed(2)}</span>
                   </div>
                 </div>
               ))}
-              <div className="flex justify-end gap-4 text-[10px] font-mono text-slate-500 pt-1">
+              <div className="flex justify-end gap-4 text-[10px] font-mono text-zinc-500 pt-1">
                 <span className="text-sky-500">Blue: Mean |IG| Attribution</span>
                 <span className="text-amber-500">Amber: Target-Logit Drop on Strip Occlusion</span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl border border-emerald-500/30 bg-slate-50 dark:bg-[#1e293b] p-5 space-y-3">
+          <div className="lg:col-span-4 rounded-2xl border border-emerald-500/30 bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-3">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
               <ShieldCheck className="w-4 h-4" />
               Adebayo Sanity Check Passed
             </div>
             <div className="grid grid-cols-2 gap-2 font-mono text-center">
-              <div className="rounded-xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700">
-                <div className="text-[10px] text-slate-500">Rand-Weight r</div>
+              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+                <div className="text-[10px] text-zinc-500">Rand-Weight r</div>
                 <div className="text-lg font-bold text-emerald-500">0.0433</div>
-                <div className="text-[9px] text-slate-400">± 0.0716</div>
+                <div className="text-[9px] text-zinc-400">± 0.0716</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-700">
-                <div className="text-[10px] text-slate-500">IG Additivity Err</div>
+              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+                <div className="text-[10px] text-zinc-500">IG Additivity Err</div>
                 <div className="text-lg font-bold text-sky-500">0.0005%</div>
-                <div className="text-[9px] text-slate-400">Max 0.0298%</div>
+                <div className="text-[9px] text-zinc-400">Max 0.0298%</div>
               </div>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
               Replacing trained weights with random parameters collapses attribution correlation to near zero (r = 0.0433), confirming that Strip 8 (21.93) and Strip 1 (20.77) attributions genuinely reflect learned model sensitivity rather than input-edge bias.
             </p>
           </div>
@@ -307,14 +307,14 @@ export default function ThesisPillar3Lab() {
       )}
 
       {lens === 'repr' && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] p-5 space-y-4">
+        <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-sky-500" />
                 Bounded Sigmoid-16 Hypercube vs. Linear PCA-16 (Thesis Table 6-6)
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                 Constraining latent features to [0, 1]<sup>16</sup> stabilizes Gaussian rule widths without orthogonal axis mixing, propelling SOMFNN + RQ to the top frozen Day-4 Matched-90° score (64.91%).
               </p>
             </div>
@@ -322,7 +322,7 @@ export default function ThesisPillar3Lab() {
               <button
                 onClick={() => setRepr('sigmoid')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold ${
-                  repr === 'sigmoid' ? 'bg-sky-500 text-slate-950' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700'
+                  repr === 'sigmoid' ? 'bg-sky-500 text-zinc-950' : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12]'
                 }`}
               >
                 Encoder + Sigmoid-16
@@ -330,7 +330,7 @@ export default function ThesisPillar3Lab() {
               <button
                 onClick={() => setRepr('pca')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold ${
-                  repr === 'pca' ? 'bg-sky-500 text-slate-950' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700'
+                  repr === 'pca' ? 'bg-sky-500 text-zinc-950' : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12]'
                 }`}
               >
                 Encoder + PCA-16
@@ -341,7 +341,7 @@ export default function ThesisPillar3Lab() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                <tr className="border-b border-zinc-200 dark:border-white/[0.12] text-zinc-500">
                   <th className="py-2 pr-4">Classifier Head</th>
                   <th className="py-2 pr-4">Dev Macro-F1</th>
                   <th className="py-2 pr-4">Day-4 Matched 90°</th>
@@ -352,11 +352,11 @@ export default function ThesisPillar3Lab() {
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
                 {HEAD_COMPARISON[repr].map((r) => (
                   <tr key={r.model} className={r.highlight ? 'bg-emerald-500/10 font-bold' : ''}>
-                    <td className="py-2.5 pr-4 text-slate-900 dark:text-white">{r.model}</td>
+                    <td className="py-2.5 pr-4 text-zinc-900 dark:text-white">{r.model}</td>
                     <td className="py-2.5 pr-4 text-sky-600 dark:text-sky-400">{r.devF1.toFixed(2)}%</td>
                     <td className="py-2.5 pr-4 text-emerald-600 dark:text-emerald-400">{r.d4Match.toFixed(2)}%</td>
                     <td className="py-2.5 pr-4 text-amber-600 dark:text-amber-400">{r.d4Global.toFixed(2)}%</td>
-                    <td className="py-2.5 text-slate-500 dark:text-slate-400 font-sans">{r.note}</td>
+                    <td className="py-2.5 text-zinc-500 dark:text-zinc-400 font-sans">{r.note}</td>
                   </tr>
                 ))}
               </tbody>

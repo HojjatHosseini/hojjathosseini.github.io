@@ -69,7 +69,7 @@ export default function ThesisPillar4Lab() {
     <div className="space-y-6">
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Interactive Kinematics Rig */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-5 text-slate-100 space-y-4">
+        <div className="lg:col-span-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-5 text-zinc-100 space-y-4">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-rose-400 font-bold">Move -&gt; Rest -&gt; Rebase Sandbox</span>
             <span
@@ -84,7 +84,7 @@ export default function ThesisPillar4Lab() {
             </span>
           </div>
 
-          <svg viewBox="0 0 280 220" className="w-full h-52 bg-slate-900/70 rounded-xl border border-slate-800">
+          <svg viewBox="0 0 280 220" className="w-full h-52 bg-zinc-900/70 rounded-xl border border-white/[0.09]">
             {/* Geomagnetic earth field lines */}
             {[30, 75, 120, 165, 210, 255].map((x) => (
               <line key={x} x1={x} y1="8" x2={x - 16} y2="212" stroke="rgba(56,189,248,0.12)" strokeDasharray="4,4" />
@@ -150,8 +150,8 @@ export default function ThesisPillar4Lab() {
                   onClick={() => applyMuscle(btn.id)}
                   className={`py-2 px-2 rounded-lg text-[11px] font-mono border transition ${
                     muscleState === btn.id
-                      ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold'
-                      : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-500/60'
+                      ? 'bg-amber-500 text-zinc-950 border-amber-500 font-bold'
+                      : 'bg-zinc-950 text-zinc-300 border-white/[0.12] hover:border-amber-500/60'
                   }`}
                 >
                   {btn.label}
@@ -163,8 +163,8 @@ export default function ThesisPillar4Lab() {
 
         {/* Dual-Gate LED Panel & D4 Causal Replay */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] p-5 space-y-3">
-            <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-3">
+            <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
               Dual-Gate Trigger Logic (G_capture = G_kin AND G_emg)
             </h4>
@@ -178,7 +178,7 @@ export default function ThesisPillar4Lab() {
                 <div className="text-[10px]">Gate 2: sEMG</div>
                 <div className="text-sm font-bold mt-0.5">{gateEmg ? 'REST (1)' : 'ACTIVE (0)'}</div>
               </div>
-              <div className={`rounded-xl p-3 border ${gateCapture ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-300' : 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500'}`}>
+              <div className={`rounded-xl p-3 border ${gateCapture ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-300' : 'bg-zinc-200 dark:bg-zinc-900 border-zinc-300 dark:border-white/[0.12] text-zinc-500'}`}>
                 <div className="text-[10px]">AND Trigger</div>
                 <div className="text-sm font-bold mt-0.5">{gateCapture ? 'READY' : 'BLOCKED'}</div>
               </div>
@@ -188,22 +188,22 @@ export default function ThesisPillar4Lab() {
               onClick={triggerRebase}
               className={`w-full py-2.5 rounded-xl font-mono text-xs font-bold transition ${
                 gateCapture
-                  ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-500 hover:bg-rose-500/20 hover:text-rose-400'
+                  ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400'
+                  : 'bg-zinc-200 dark:bg-zinc-900 text-zinc-500 hover:bg-rose-500/20 hover:text-rose-400'
               }`}
             >
               Capture New Magnetic Baseline B_ST (250 ms Guard)
             </button>
 
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2">
+            <div className="rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12] p-3 text-xs text-zinc-600 dark:text-zinc-300 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
               <span>{statusLog}</span>
             </div>
           </div>
 
           {/* Real Metrics from Thesis Ch 6.6 & 6.10 */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b] p-5 space-y-3">
-            <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-3">
+            <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
               <Activity className="w-4 h-4 text-sky-500" />
               Day-4 Causal Streaming Replay (49 Trials · 20 Hz / 50 ms Step)
             </h4>
@@ -213,7 +213,7 @@ export default function ThesisPillar4Lab() {
                   <span className="text-sky-600 dark:text-sky-400 font-semibold">KMG Only (T3) — 34 / 49 Completed</span>
                   <span className="font-bold">69.4% · 3.50 s median</span>
                 </div>
-                <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
                   <div className="h-full bg-sky-500" style={{ width: '69.4%' }} />
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function ThesisPillar4Lab() {
                   <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Fusion (T3) — 31 / 49 Completed</span>
                   <span className="font-bold">63.3% · 4.70 s median</span>
                 </div>
-                <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
                   <div className="h-full bg-emerald-500" style={{ width: '63.3%' }} />
                 </div>
               </div>
@@ -231,12 +231,12 @@ export default function ThesisPillar4Lab() {
                   <span className="text-amber-600 dark:text-amber-400 font-semibold">sEMG Only (T3) — 23 / 49 Completed</span>
                   <span className="font-bold">46.9% · 3.80 s median</span>
                 </div>
-                <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
                   <div className="h-full bg-amber-500" style={{ width: '46.9%' }} />
                 </div>
               </div>
             </div>
-            <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-1">
+            <div className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pt-1">
               IMU Motion Detector: <strong>93.23% Macro-F1</strong> (94.64% sensitivity, 2.46% FPR). Dev Multi-Posture T2: <strong>95.80%</strong>. Note: Causal offline replay—not closed-loop live motor grasping.
             </div>
           </div>
