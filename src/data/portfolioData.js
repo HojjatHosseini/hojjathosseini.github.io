@@ -168,7 +168,7 @@ export const publications = [
     skills: ['MATLAB', 'Fuzzy Neural Networks', 'Explainable AI (XAI)', 'Machine/Deep Learning'],
     hasInteractive: true,
     interactiveKey: 'sodfnn',
-    codeUrl: 'https://github.com/ITHENOA/SODFNN',
+    codeUrl: 'https://github.com/ITHENOA/SOMFNN',
     paperUrl: '',
     doi: '',
     myContribution:
@@ -183,7 +183,7 @@ export const publications = [
   author={Hosseini, Hojjat and Abasian, Arman and Akbarzadeh-T, Mohammad-R. and Akbarzadeh, A.},
   journal={Under Review},
   year={2025},
-  note={Code: https://github.com/ITHENOA/SODFNN}
+  note={Code: https://github.com/ITHENOA/SOMFNN}
 }`,
   },
   {
