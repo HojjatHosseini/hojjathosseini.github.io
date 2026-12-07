@@ -13,7 +13,7 @@ export default function Footer() {
 
   return (
     <footer className="py-10 bg-subtle/50 border-t border-line">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div className="space-y-1">
           <div className="font-serif font-medium text-base text-ink">
             {profile.name} <span className="text-muted text-xs font-sans">· {profile.location}</span>

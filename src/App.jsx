@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import HeroCanvas from './components/HeroCanvas';
-import DualTimeline from './components/DualTimeline';
-import ProjectsGallery from './components/ProjectsGallery';
-import TimelineSkills from './components/TimelineSkills';
+import InteractiveCvWorkspace from './components/InteractiveCvWorkspace';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -14,6 +11,13 @@ export default function App() {
     return false;
   });
   const [activeSkill, setActiveSkill] = useState(null);
+  const [selectedKey, setSelectedKey] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('item') || null;
+    }
+    return null;
+  });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -26,18 +30,21 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg text-ink">
+    <div id="top" className="min-h-screen flex flex-col bg-bg text-ink">
       <Navbar
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         activeSkill={activeSkill}
         setActiveSkill={setActiveSkill}
+        onResetSelection={() => setSelectedKey(null)}
       />
       <main className="flex-1">
-        <HeroCanvas />
-        <DualTimeline activeSkill={activeSkill} />
-        <ProjectsGallery activeSkill={activeSkill} />
-        <TimelineSkills activeSkill={activeSkill} setActiveSkill={setActiveSkill} />
+        <InteractiveCvWorkspace
+          activeSkill={activeSkill}
+          setActiveSkill={setActiveSkill}
+          selectedKey={selectedKey}
+          setSelectedKey={setSelectedKey}
+        />
       </main>
       <Footer />
     </div>

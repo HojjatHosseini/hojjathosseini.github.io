@@ -4,12 +4,12 @@ import { profile } from '../data/portfolioData';
 import { assetUrl } from '../utils/asset';
 
 const NAV_LINKS = [
-  { id: 'timeline', label: 'Timeline', href: '#timeline' },
+  { id: 'overview', label: 'Overview', href: '#overview' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'skills', label: 'Skills', href: '#skills' },
 ];
 
-export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSkill }) {
+export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSkill, onResetSelection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
@@ -31,8 +31,12 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-2.5 group">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <a
+          href="#top"
+          onClick={() => onResetSelection && onResetSelection()}
+          className="flex items-center gap-2.5 group"
+        >
           <span className="w-7 h-7 rounded-lg bg-accent text-white dark:text-[#14171a] font-serif font-semibold text-xs flex items-center justify-center">
             HH
           </span>
