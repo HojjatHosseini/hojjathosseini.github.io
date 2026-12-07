@@ -114,7 +114,7 @@ export default function ThesisPillar1Lab() {
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
                 tab === t.id
                   ? 'bg-sky-500 text-zinc-950 border-sky-500'
-                  : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.12] hover:border-sky-500/50'
+                  : 'bg-subtle text-ink border-line hover:border-sky-500/50'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -127,9 +127,9 @@ export default function ThesisPillar1Lab() {
       {tab === 'signals' && (
         <div className="grid lg:grid-cols-12 gap-5">
           {/* Controls */}
-          <div className="lg:col-span-4 space-y-4 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4">
+          <div className="lg:col-span-4 space-y-4 rounded-2xl border border-line bg-surface p-4">
             <div>
-              <div className="font-mono text-[11px] uppercase text-zinc-500 dark:text-zinc-400 mb-2">
+              <div className="font-mono text-[11px] uppercase text-muted mb-2">
                 1. Select Hand Gesture
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -140,7 +140,7 @@ export default function ThesisPillar1Lab() {
                     className={`px-2.5 py-2 rounded-lg text-xs font-mono border text-left transition ${
                       gestureId === g.id
                         ? 'bg-sky-500 text-zinc-950 border-sky-500 font-bold'
-                        : 'bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.12] hover:border-sky-500/50'
+                        : 'bg-bg text-ink border-line hover:border-sky-500/50'
                     }`}
                   >
                     {g.label}
@@ -150,7 +150,7 @@ export default function ThesisPillar1Lab() {
             </div>
 
             <div>
-              <div className="font-mono text-[11px] uppercase text-zinc-500 dark:text-zinc-400 mb-2">
+              <div className="font-mono text-[11px] uppercase text-muted mb-2">
                 2. Target Perceived Effort (L / M / H)
               </div>
               <div className="grid grid-cols-3 gap-1.5">
@@ -161,7 +161,7 @@ export default function ThesisPillar1Lab() {
                     className={`px-2.5 py-2 rounded-lg text-xs font-mono border transition ${
                       effortId === e.id
                         ? 'bg-amber-500 text-zinc-950 border-amber-500 font-bold'
-                        : 'bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.12] hover:border-amber-500/50'
+                        : 'bg-bg text-ink border-line hover:border-amber-500/50'
                     }`}
                   >
                     {e.label}
@@ -170,9 +170,9 @@ export default function ThesisPillar1Lab() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/[0.12] p-3.5 text-xs space-y-2">
-              <div className="font-semibold text-zinc-900 dark:text-white">Why Specialized Decoupling Works</div>
-              <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <div className="rounded-xl bg-surface/80 border border-line p-3.5 text-xs space-y-2">
+              <div className="font-semibold text-ink">Why Specialized Decoupling Works</div>
+              <p className="text-muted leading-relaxed">
                 Toggle <strong className="text-amber-500">Low -&gt; High effort</strong> during <strong>Fist</strong>: notice how the <strong className="text-sky-400">KMG</strong> magnetic shift changes sharply across gestures (&lt;20 Hz mechanical motion) but <em>saturates</em> between Medium and High effort. Meanwhile, <strong className="text-amber-400">sEMG</strong> spectral energy (60–200 Hz MUAP bursts) scales cleanly with effort.
               </p>
             </div>
@@ -181,12 +181,12 @@ export default function ThesisPillar1Lab() {
           {/* Dual Signal & fCWT Plots */}
           <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
             {/* KMG Panel */}
-            <div className="rounded-2xl border border-sky-500/30 bg-[#070709] p-4 text-zinc-100 space-y-3">
+            <div className="rounded-2xl border border-sky-500/30 bg-[#1c1e23] p-4 text-zinc-100 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-sky-400 font-semibold">KMG Magnetometer (300 Hz)</span>
                 <span className="text-zinc-400">Band: &lt;20 Hz</span>
               </div>
-              <svg viewBox="0 0 320 92" className="w-full h-24 bg-zinc-900/75 rounded-lg border border-white/[0.09]">
+              <svg viewBox="0 0 320 92" className="w-full h-24 bg-[#23262c]/85 rounded-lg border border-[#33363f]">
                 <rect x="70" y="0" width="180" height="92" fill="rgba(56,189,248,0.08)" />
                 <polyline fill="none" stroke="#38bdf8" strokeWidth="2.2" points={kmgPoints} />
               </svg>
@@ -194,7 +194,7 @@ export default function ThesisPillar1Lab() {
                 <span>fCWT Scalogram (1–145 Hz log)</span>
                 <span className="text-sky-400">Mechanical Deformation</span>
               </div>
-              <svg viewBox="0 0 320 112" className="w-full h-28 rounded-lg border border-white/[0.09]">
+              <svg viewBox="0 0 320 112" className="w-full h-28 rounded-lg border border-[#33363f]">
                 {kmgSpec.map((cell, idx) => (
                   <rect
                     key={idx}
@@ -211,12 +211,12 @@ export default function ThesisPillar1Lab() {
             </div>
 
             {/* sEMG Panel */}
-            <div className="rounded-2xl border border-amber-500/30 bg-[#070709] p-4 text-zinc-100 space-y-3">
+            <div className="rounded-2xl border border-amber-500/30 bg-[#1c1e23] p-4 text-zinc-100 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono">
                 <span className="text-amber-400 font-semibold">sEMG Differential (1000 Hz)</span>
                 <span className="text-zinc-400">Band: 60–200 Hz</span>
               </div>
-              <svg viewBox="0 0 320 92" className="w-full h-24 bg-zinc-900/75 rounded-lg border border-white/[0.09]">
+              <svg viewBox="0 0 320 92" className="w-full h-24 bg-[#23262c]/85 rounded-lg border border-[#33363f]">
                 <rect x="70" y="0" width="180" height="92" fill="rgba(245,158,11,0.08)" />
                 <polyline fill="none" stroke="#f59e0b" strokeWidth="1.6" points={emgPoints} />
               </svg>
@@ -224,7 +224,7 @@ export default function ThesisPillar1Lab() {
                 <span>fCWT Scalogram (20–450 Hz log)</span>
                 <span className="text-amber-400">MUAP Effort Scaling</span>
               </div>
-              <svg viewBox="0 0 320 112" className="w-full h-28 rounded-lg border border-white/[0.09]">
+              <svg viewBox="0 0 320 112" className="w-full h-28 rounded-lg border border-[#33363f]">
                 {emgSpec.map((cell, idx) => (
                   <rect
                     key={idx}
@@ -247,9 +247,9 @@ export default function ThesisPillar1Lab() {
       {tab === 'strategies' && (
         <div className="grid lg:grid-cols-12 gap-5">
           {/* 4-Strategy Comparison */}
-          <div className="lg:col-span-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-2xl border border-line bg-surface p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white">
+              <h4 className="font-display font-bold text-sm text-ink">
                 Thesis Table 6-1 · T3 Dynamic Benchmark (483 Repetitions)
               </h4>
               <span className="font-mono text-[11px] text-sky-500">Macro-F1 (%)</span>
@@ -262,12 +262,12 @@ export default function ThesisPillar1Lab() {
                   onClick={() => setStrategyId(s.id)}
                   className={`p-3 rounded-xl border text-left transition ${
                     strategyId === s.id
-                      ? 'bg-sky-500/15 border-sky-500 text-zinc-900 dark:text-white'
-                      : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300'
+                      ? 'bg-sky-500/15 border-sky-500 text-ink'
+                      : 'bg-bg border-line text-muted'
                   }`}
                 >
                   <div className="font-semibold text-xs">{s.name}</div>
-                  <div className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">{s.input}</div>
+                  <div className="font-mono text-[10px] text-muted mt-0.5">{s.input}</div>
                 </button>
               ))}
             </div>
@@ -276,9 +276,9 @@ export default function ThesisPillar1Lab() {
               <div>
                 <div className="flex justify-between text-xs font-mono mb-1">
                   <span className="text-sky-600 dark:text-sky-400">9-Class Dynamic Gesture (T3)</span>
-                  <span className="font-bold text-zinc-900 dark:text-white">{strategy.gesture.toFixed(2)}%</span>
+                  <span className="font-bold text-ink">{strategy.gesture.toFixed(2)}%</span>
                 </div>
-                <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
+                <div className="h-3 rounded-full bg-subtle overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300"
                     style={{ width: `${strategy.gesture}%` }}
@@ -289,9 +289,9 @@ export default function ThesisPillar1Lab() {
               <div>
                 <div className="flex justify-between text-xs font-mono mb-1">
                   <span className="text-amber-600 dark:text-amber-400">Conditional Effort (L/M/H)</span>
-                  <span className="font-bold text-zinc-900 dark:text-white">{strategy.effort.toFixed(2)}%</span>
+                  <span className="font-bold text-ink">{strategy.effort.toFixed(2)}%</span>
                 </div>
-                <div className="h-3 rounded-full bg-zinc-200 dark:bg-zinc-900 overflow-hidden">
+                <div className="h-3 rounded-full bg-subtle overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-300"
                     style={{ width: `${strategy.effort}%` }}
@@ -300,15 +300,15 @@ export default function ThesisPillar1Lab() {
               </div>
             </div>
 
-            <p className="text-xs text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-950 rounded-xl p-3 border border-zinc-200 dark:border-white/[0.12]">
+            <p className="text-xs text-muted bg-bg rounded-xl p-3 border border-line">
               {strategy.note}
             </p>
           </div>
 
           {/* KMG Causal Downsampling Explorer */}
-          <div className="lg:col-span-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-4">
+          <div className="lg:col-span-6 rounded-2xl border border-line bg-surface p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white">
+              <h4 className="font-display font-bold text-sm text-ink">
                 Causal Kaiser Downsampling Trade-Off (Fig. 6-3)
               </h4>
               <span className="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -326,7 +326,7 @@ export default function ThesisPillar1Lab() {
                 onChange={(e) => setRateIdx(Number(e.target.value))}
                 className="w-full"
               />
-              <div className="flex justify-between font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+              <div className="flex justify-between font-mono text-[10px] text-muted">
                 {RATES.map((r, i) => (
                   <button
                     key={r.hz}
@@ -340,21 +340,21 @@ export default function ThesisPillar1Lab() {
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 text-center font-mono">
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">T1 Static KMG</div>
                 <div className="text-lg font-bold text-sky-500">{rate.t1.toFixed(2)}%</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">T3 Dynamic KMG</div>
                 <div className="text-lg font-bold text-emerald-500">{rate.t3.toFixed(2)}%</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">Data Saved</div>
                 <div className="text-lg font-bold text-amber-500">{rate.bwReduction.toFixed(1)}%</div>
               </div>
             </div>
 
-            <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <p className="text-xs text-muted leading-relaxed">
               (Thesis Table B-6): Because muscle-tendon mechanics live below 20 Hz, reducing KMG sampling from <strong>300 Hz to 80 Hz</strong> cuts raw sample volume by <strong>73.3%</strong> while changing T3 Macro-F1 by only <strong>0.08 pp</strong> (79.80% -&gt; 79.72%; T1 reaches 95.23%). Dropping below 20 Hz approaches the Nyquist edge of rapid gesture transients.
             </p>
           </div>
@@ -363,23 +363,23 @@ export default function ThesisPillar1Lab() {
 
       {tab === 'hardware' && (
         <div className="grid md:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-2.5">
+          <div className="rounded-2xl border border-line bg-surface p-4 space-y-2.5">
             <div className="font-mono text-xs text-sky-500 flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
               <span>Exploded 3D CAD · EMK Socket (Thesis Fig. 3-4)</span>
             </div>
             <img src={assetUrl('images/emk-socket-cad.jpg')} alt="EMK Socket CAD" className="w-full h-56 object-contain bg-white rounded-xl p-2" />
-            <p className="text-xs text-zinc-600 dark:text-zinc-300">
+            <p className="text-xs text-muted">
               Custom 3D-scanned ergonomic outer chassis and BIOMEC spring-loaded dry sEMG enclosures designed in SolidWorks to integrate 8 pre-existing lab magnetometer strips (80x LIS3MDL), Main Board + IMU500, EMG-BUS, IMU1025, and dual Li-Po + BMS bays.
             </p>
           </div>
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-2.5">
+          <div className="rounded-2xl border border-line bg-surface p-4 space-y-2.5">
             <div className="font-mono text-xs text-emerald-500 flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5" />
               <span>CAN-FD & Wi-Fi Telemetry Bus (Thesis Fig. 3-1)</span>
             </div>
             <img src={assetUrl('images/hardware-arch.jpg')} alt="Hardware Architecture" className="w-full h-56 object-contain bg-white rounded-xl p-2" />
-            <p className="text-xs text-zinc-600 dark:text-zinc-300">
+            <p className="text-xs text-muted">
               8 KMG strips and EMG-BUS converge onto the lab Main Board via 1 Mbps CAN-FD, while upper-arm IMU3 streams over Wi-Fi UDP into our custom multi-threaded Python DAQ suite with SHA-256 raw integrity archival.
             </p>
           </div>

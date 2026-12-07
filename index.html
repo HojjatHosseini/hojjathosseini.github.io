@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hojjat Hosseini — Mechatronics, Bionic Prosthetics &amp; Explainable AI</title>
-    <meta name="description" content="Interactive research CV of Hojjat Hosseini (M.Sc., FUMCARE Lab): Magnet-based prosthetic interfaces (KMG), wearable biomechatronics, Staircase Taguchi pruning, and Explainable AI (SOMFNN/SODFNN)." />
+    <title>Hojjat Hosseini — Bionic Prosthetics &amp; Explainable AI</title>
+    <meta name="description" content="Academic CV of Hojjat Hosseini (M.Sc., FUMCARE Lab, Ferdowsi University of Mashhad): wearable sensing for prostheses, magnet-based KMG, sensor selection and explainable AI." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Hojjat Hosseini — Bionic Prosthetics &amp; Explainable AI" />
-    <meta property="og:description" content="Interactive CV featuring KMG/sEMG prosthetic labs, Staircase Taguchi L16 pruning, SOMFNN white-box XAI, and hardware systems." />
-    <meta property="og:url" content="https://ithenoa.github.io/" />
+    <meta property="og:description" content="Interactive academic timeline, thesis labs, publications and engineering projects." />
+    <meta property="og:url" content="https://hojjathosseini.github.io/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      try {
+        var qp = new URLSearchParams(window.location.search).get('theme');
+        var saved = qp || localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#050507] dark:text-zinc-100 antialiased selection:bg-sky-500/25 selection:text-sky-200">
+  <body class="antialiased selection:bg-accent/20">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -115,7 +115,7 @@ export default function SodfnnPaperLab() {
     <div className="space-y-6">
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Interactive 2D Rule Evolution & RQ Playground */}
-        <div className="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-5 text-zinc-100 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-line bg-[#1c1e23] p-5 text-zinc-100 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span className="text-sky-400 font-bold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export default function SodfnnPaperLab() {
             </span>
           </div>
 
-          <svg viewBox="0 0 300 215" className="w-full h-56 bg-zinc-900/75 rounded-xl border border-white/[0.09]">
+          <svg viewBox="0 0 300 215" className="w-full h-56 bg-[#23262c]/85 rounded-xl border border-[#33363f]">
             {/* Subtle coordinate grid */}
             {[60, 120, 180, 240].map((x) => (
               <line key={x} x1={x} y1="0" x2={x} y2="215" stroke="rgba(148,163,184,0.08)" />
@@ -182,7 +182,7 @@ export default function SodfnnPaperLab() {
               className={`px-3 py-2 rounded-xl border text-left text-xs transition ${
                 useRPS
                   ? 'bg-sky-500/15 border-sky-500 text-sky-200'
-                  : 'bg-zinc-950 border-white/[0.12] text-zinc-400'
+                  : 'bg-[#23262c] border-[#3a3d47] text-zinc-400'
               }`}
             >
               <div className="font-mono font-bold">RPS + MGU: {useRPS ? 'ON' : 'OFF'}</div>
@@ -194,7 +194,7 @@ export default function SodfnnPaperLab() {
               className={`px-3 py-2 rounded-xl border text-left text-xs transition ${
                 useDBN1
                   ? 'bg-emerald-500/15 border-emerald-500 text-emerald-200'
-                  : 'bg-zinc-950 border-white/[0.12] text-zinc-400'
+                  : 'bg-[#23262c] border-[#3a3d47] text-zinc-400'
               }`}
             >
               <div className="font-mono font-bold">DBN1 (Layer 1): {useDBN1 ? 'ON' : 'OFF'}</div>
@@ -220,10 +220,10 @@ export default function SodfnnPaperLab() {
         </div>
 
         {/* Batch Size Trade-Off Explorer (Fig 5) */}
-        <div className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 rounded-2xl border border-line bg-surface p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <h4 className="font-display font-bold text-sm text-ink flex items-center gap-1.5">
                 <Sliders className="w-4 h-4 text-sky-500" />
                 Batch Size Trade-Off (Paper Fig. 5)
               </h4>
@@ -250,23 +250,23 @@ export default function SodfnnPaperLab() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 font-mono text-center">
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">Time/Epoch</div>
                 <div className="text-base font-bold text-emerald-500">{bsPoint.time.toFixed(2)}s</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">10-UCI Acc</div>
                 <div className="text-base font-bold text-sky-500">{bsPoint.acc.toFixed(2)}%</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">Avg Rules</div>
                 <div className="text-base font-bold text-amber-500">{bsPoint.rules.toFixed(1)}</div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12] p-3.5 text-xs text-zinc-600 dark:text-zinc-300 space-y-1.5">
-            <div className="font-semibold text-zinc-900 dark:text-white">Core Innovation: Training-Conscious HMB</div>
+          <div className="rounded-xl bg-bg border border-line p-3.5 text-xs text-muted space-y-1.5">
+            <div className="font-semibold text-ink">Core Innovation: Training-Conscious HMB</div>
             <p className="leading-relaxed">
               Decouples <strong>sequential forward rule evolution</strong> from a single <strong>vectorized mini-batch backward pass</strong>, scaling linearly in input dimension O(M) vs O(M<sup>2</sup>) for RLS-based evolving systems. At <strong>BS32</strong>, training runs <strong>3x faster</strong> than sample-wise MEFNN with ~25% fewer rules and significantly higher Balanced Accuracy (+6.89%, p = 0.0010).
             </p>
@@ -275,9 +275,9 @@ export default function SodfnnPaperLab() {
       </div>
 
       {/* Benchmark Comparison Dashboard */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-5 space-y-4">
+      <div className="rounded-2xl border border-line bg-surface p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
+          <h4 className="font-display font-bold text-sm text-ink flex items-center gap-2">
             <Activity className="w-4 h-4 text-sky-500" />
             {bench.title}
           </h4>
@@ -293,7 +293,7 @@ export default function SodfnnPaperLab() {
                 className={`px-3 py-1 rounded-lg font-mono text-xs transition ${
                   benchKey === b.id
                     ? 'bg-sky-500 text-zinc-950 font-bold'
-                    : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300'
+                    : 'bg-bg border border-line text-muted'
                 }`}
               >
                 {b.label}
@@ -305,7 +305,7 @@ export default function SodfnnPaperLab() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-zinc-200 dark:border-white/[0.12] text-zinc-500">
+              <tr className="border-b border-line text-zinc-500">
                 <th className="py-2 pr-4">Model</th>
                 <th className="py-2 pr-4">{bench.h1}</th>
                 <th className="py-2 pr-4">{bench.h2}</th>
@@ -315,10 +315,10 @@ export default function SodfnnPaperLab() {
             <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
               {bench.rows.map((r) => (
                 <tr key={r.algo} className={r.best ? 'bg-emerald-500/10 font-bold' : ''}>
-                  <td className="py-2.5 pr-4 text-zinc-900 dark:text-white">{r.algo}</td>
+                  <td className="py-2.5 pr-4 text-ink">{r.algo}</td>
                   <td className="py-2.5 pr-4 text-sky-600 dark:text-sky-400">{r.m1}</td>
                   <td className="py-2.5 pr-4 text-emerald-600 dark:text-emerald-400">{r.m2}</td>
-                  <td className="py-2.5 text-zinc-500 dark:text-zinc-400 font-sans">{r.m3}</td>
+                  <td className="py-2.5 text-muted font-sans">{r.m3}</td>
                 </tr>
               ))}
             </tbody>

@@ -68,11 +68,11 @@ export default function IcromPaperLab() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-zinc-700 dark:text-zinc-200">
+      <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-ink">
         <strong>Co-Authored FUMCARE Conference Paper (3rd Author):</strong> 1st Author B. Sarani (mechanical design) · 2nd Author M.-R. Gholami-Z (embedded/electrical) · 3rd Author H. Hosseini (CAD, MATLAB GUI testing &amp; evaluation) · PCBs acknowledged to Gh. Jafari.
       </div>
       {/* Interactive Signal-Flow Pipeline */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-5 text-zinc-100 space-y-4">
+      <div className="rounded-2xl border border-line bg-[#1c1e23] p-5 text-zinc-100 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-sky-400 font-bold flex items-center gap-1.5">
             <Cable className="w-4 h-4" />
@@ -89,7 +89,7 @@ export default function IcromPaperLab() {
               className={`p-3 rounded-xl border text-left transition ${
                 selectedId === blk.id
                   ? 'bg-sky-500/20 border-sky-400 text-white shadow-lg shadow-sky-500/15'
-                  : 'bg-zinc-950 border-white/[0.09] text-zinc-400 hover:border-slate-600'
+                  : 'bg-[#23262c] border-[#33363f] text-zinc-400 hover:border-slate-600'
               }`}
             >
               <div className="font-mono text-[10px] text-sky-400">Stage {blk.step}</div>
@@ -99,7 +99,7 @@ export default function IcromPaperLab() {
           ))}
         </div>
 
-        <div className="rounded-xl bg-zinc-950 border border-white/[0.09] p-4 space-y-2">
+        <div className="rounded-xl bg-[#23262c] border border-[#33363f] p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="font-display font-bold text-sm text-white">
               Stage {active.step} · {active.name}
@@ -118,9 +118,9 @@ export default function IcromPaperLab() {
       </div>
 
       {/* Hardware Visual Switcher */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-1.5">
+          <div className="font-display font-bold text-sm text-ink flex items-center gap-1.5">
             <Layers className="w-4 h-4 text-sky-500" />
             Paper Figures: Wiring Diagram, 3D CAD & Fabricated Prototype
           </div>
@@ -136,7 +136,7 @@ export default function IcromPaperLab() {
                 className={`px-3 py-1 rounded-lg transition ${
                   viewImg === v.id
                     ? 'bg-sky-500 text-zinc-950 font-bold'
-                    : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300'
+                    : 'bg-bg border border-line text-muted'
                 }`}
               >
                 {v.label}
@@ -145,7 +145,7 @@ export default function IcromPaperLab() {
           </div>
         </div>
 
-        <div className="rounded-xl overflow-hidden bg-white border border-zinc-200 dark:border-white/[0.12] p-2">
+        <div className="rounded-xl overflow-hidden bg-white border border-line p-2">
           <img
             src={
               viewImg === 'wiring'

@@ -2,42 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Calm, warm palette. Light = paper; dark = soft charcoal (not pure black). */
+:root {
+  --c-bg: 248 246 242;
+  --c-surface: 255 255 255;
+  --c-subtle: 241 238 232;
+  --c-ink: 36 35 32;
+  --c-muted: 112 108 100;
+  --c-line: 229 225 217;
+  --c-accent: 44 122 105;
+  --c-clay: 178 112 62;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: 24 25 29;
+  --c-surface: 32 34 39;
+  --c-subtle: 40 42 48;
+  --c-ink: 233 231 226;
+  --c-muted: 158 155 147;
+  --c-line: 52 54 61;
+  --c-accent: 126 197 179;
+  --c-clay: 226 170 116;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--c-bg));
+    color: rgb(var(--c-ink));
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
-  h1, h2, h3, h4 {
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  }
 }
 
-.lab-grid-bg {
-  background-image: radial-gradient(rgba(113, 113, 122, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px;
+input[type='range'] {
+  accent-color: rgb(var(--c-accent));
 }
 
-.dark .lab-grid-bg {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* Custom sleek range slider */
-input[type="range"] {
-  accent-color: #38bdf8;
-}
-
-/* Subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.35);
+  background: rgb(var(--c-line));
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--c-muted) / 0.6);
 }

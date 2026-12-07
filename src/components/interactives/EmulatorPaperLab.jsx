@@ -75,12 +75,12 @@ export default function EmulatorPaperLab() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-zinc-700 dark:text-zinc-200">
+      <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-ink">
         <strong>Co-Authored FUMCARE Paper (3rd Author):</strong> 1st Author M.-R. Gholami-Z (EE / STM32H743 &amp; online pipeline) · 2nd Author B. Sarani (ME / Mechanical testbed, repo owner) · 3rd Author H. Hosseini (experimental &amp; system support) · PCBs acknowledged to Gh. Jafari.
       </div>
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Virtual 3-Tag Mechanical Emulator & 40-Sensor Heatmap */}
-        <div className="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-5 text-zinc-100 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-line bg-[#1c1e23] p-5 text-zinc-100 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <span className="text-sky-400 font-bold">Virtual 3-Tag Muscle Emulator & 40-Sensor Array</span>
             <span className="text-emerald-400">&lt;0.5% Norm SD (50-Trial Repeatability)</span>
@@ -95,7 +95,7 @@ export default function EmulatorPaperLab() {
                 className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] border transition ${
                   gestureId === g.id
                     ? 'bg-sky-500 text-zinc-950 border-sky-500 font-bold'
-                    : 'bg-zinc-950 text-zinc-300 border-white/[0.12] hover:border-sky-500/60'
+                    : 'bg-[#23262c] text-zinc-300 border-[#3a3d47] hover:border-sky-500/60'
                 }`}
               >
                 {g.name}
@@ -104,7 +104,7 @@ export default function EmulatorPaperLab() {
           </div>
 
           {/* 3 Quasi-Parallel Wire Tracks */}
-          <div className="space-y-2.5 rounded-xl bg-zinc-900/80 border border-white/[0.09] p-3.5">
+          <div className="space-y-2.5 rounded-xl bg-[#23262c]/90 border border-[#33363f] p-3.5">
             {[
               { name: 'Tag 1 (Fingers · FDS-4)', val: gesture.tag1, color: '#38bdf8' },
               { name: 'Tag 2 (Wrist · FCR)', val: gesture.tag2, color: '#10b981' },
@@ -120,7 +120,7 @@ export default function EmulatorPaperLab() {
                       {track.val.toFixed(1)} mm {lpe.shiftMm > 0 ? `+ ${lpe.shiftMm.toFixed(1)} mm LPE` : ''}
                     </span>
                   </div>
-                  <div className="relative h-5 rounded-full bg-[#070709] border border-white/[0.09] flex items-center px-2">
+                  <div className="relative h-5 rounded-full bg-[#1c1e23] border border-[#33363f] flex items-center px-2">
                     <div className="w-full h-0.5 bg-zinc-800" />
                     {/* Baseline marker */}
                     <div
@@ -200,9 +200,9 @@ export default function EmulatorPaperLab() {
         {/* Right Column: Static vs Dynamic Benchmark & Embedded STM32 Twin */}
         <div className="lg:col-span-5 space-y-4">
           {/* Static vs Dynamic Protocol Table */}
-          <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-3">
+          <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <h4 className="font-display font-bold text-sm text-ink flex items-center gap-1.5">
                 <Sliders className="w-4 h-4 text-sky-500" />
                 Static vs. Dynamic Protocol
               </h4>
@@ -210,7 +210,7 @@ export default function EmulatorPaperLab() {
                 <button
                   onClick={() => setProtocol('static')}
                   className={`px-2.5 py-1 rounded-lg font-mono text-[11px] ${
-                    protocol === 'static' ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12]'
+                    protocol === 'static' ? 'bg-sky-500 text-zinc-950 font-bold' : 'bg-bg border border-line'
                   }`}
                 >
                   Static
@@ -218,7 +218,7 @@ export default function EmulatorPaperLab() {
                 <button
                   onClick={() => setProtocol('dynamic')}
                   className={`px-2.5 py-1 rounded-lg font-mono text-[11px] ${
-                    protocol === 'dynamic' ? 'bg-emerald-500 text-zinc-950 font-bold' : 'bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-white/[0.12]'
+                    protocol === 'dynamic' ? 'bg-emerald-500 text-zinc-950 font-bold' : 'bg-bg border border-line'
                   }`}
                 >
                   Dynamic
@@ -229,7 +229,7 @@ export default function EmulatorPaperLab() {
             <div className="overflow-x-auto">
               <table className="w-full text-left font-mono text-[11px]">
                 <thead>
-                  <tr className="border-b border-zinc-200 dark:border-white/[0.12] text-zinc-500">
+                  <tr className="border-b border-line text-zinc-500">
                     <th className="py-1.5">Model</th>
                     <th className="py-1.5">ST (ms)</th>
                     <th className="py-1.5">RTA (%)</th>
@@ -239,7 +239,7 @@ export default function EmulatorPaperLab() {
                 <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
                   {CLASSIFIERS[protocol].map((c) => (
                     <tr key={c.name} className={c.best ? 'bg-emerald-500/10 font-bold' : ''}>
-                      <td className="py-2 text-zinc-900 dark:text-white">{c.name}</td>
+                      <td className="py-2 text-ink">{c.name}</td>
                       <td className="py-2 text-sky-600 dark:text-sky-400">{Math.round(c.st * 1000)}</td>
                       <td className="py-2 text-amber-600 dark:text-amber-400">{c.rta.toFixed(2)}</td>
                       <td className="py-2 text-emerald-600 dark:text-emerald-400">{c.cr.toFixed(1)}%</td>
@@ -249,7 +249,7 @@ export default function EmulatorPaperLab() {
               </table>
             </div>
 
-            <p className="text-[11px] text-zinc-600 dark:text-zinc-300">
+            <p className="text-[11px] text-muted">
               {protocol === 'dynamic'
                 ? 'Dynamic transition training lifts compact DNN Completion Rate from 75.0% -> 100.0% (+25 pp, p = 0.0051) with fastest Selection Time (34 ms).'
                 : 'Under endpoint-only Static training, QDA dominates with 100% CR (significantly higher than all other classifiers, p <= 0.017).'}
@@ -257,9 +257,9 @@ export default function EmulatorPaperLab() {
           </div>
 
           {/* Embedded STM32H743VIT6 Verification Card */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-3">
+          <div className="rounded-2xl border border-emerald-500/30 bg-surface p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-1.5">
+              <h4 className="font-display font-bold text-sm text-ink flex items-center gap-1.5">
                 <Cpu className="w-4 h-4 text-emerald-500" />
                 PC vs. STM32H743VIT6 (200 Paired LPE Trials)
               </h4>
@@ -269,23 +269,23 @@ export default function EmulatorPaperLab() {
             </div>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-xs">
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">Host PC (MATLAB)</div>
                 <div className="mt-1 font-bold text-sky-500">RTA: 97.41%</div>
-                <div className="text-[11px] text-zinc-600 dark:text-zinc-300">CR: 91.0% · CT: 1.016s</div>
+                <div className="text-[11px] text-muted">CR: 91.0% · CT: 1.016s</div>
               </div>
-              <div className="rounded-xl bg-white dark:bg-zinc-950 p-3 border border-zinc-200 dark:border-white/[0.12]">
+              <div className="rounded-xl bg-bg p-3 border border-line">
                 <div className="text-[10px] text-zinc-500">STM32 Cortex-M7 (480MHz)</div>
                 <div className="mt-1 font-bold text-emerald-500">RTA: 97.17%</div>
-                <div className="text-[11px] text-zinc-600 dark:text-zinc-300">CR: 84.0% · CT: 1.078s</div>
+                <div className="text-[11px] text-muted">CR: 84.0% · CT: 1.078s</div>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-              <span className="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12]">15,749 Params</span>
-              <span className="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12]">63.0 kB FP32</span>
-              <span className="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12]">851 mW Board Power</span>
-              <span className="px-2 py-0.5 rounded bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12]">25 ms Cycle</span>
+            <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
+              <span className="px-2 py-0.5 rounded bg-bg border border-line">15,749 Params</span>
+              <span className="px-2 py-0.5 rounded bg-bg border border-line">63.0 kB FP32</span>
+              <span className="px-2 py-0.5 rounded bg-bg border border-line">851 mW Board Power</span>
+              <span className="px-2 py-0.5 rounded bg-bg border border-line">25 ms Cycle</span>
             </div>
           </div>
         </div>
@@ -293,13 +293,13 @@ export default function EmulatorPaperLab() {
 
       {/* Extracted CAD Preview */}
       <div className="grid sm:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-3">
+        <div className="rounded-2xl border border-line bg-surface p-3">
           <div className="font-mono text-[11px] text-sky-500 mb-2 flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5" /> SolidWorks 3D CAD of Magnetic-Tag Emulator
           </div>
           <img src={assetUrl('images/emulator-cad.jpg')} alt="Emulator CAD" className="w-full h-44 object-contain bg-white rounded-xl" />
         </div>
-        <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-3">
+        <div className="rounded-2xl border border-line bg-surface p-3">
           <div className="font-mono text-[11px] text-emerald-500 mb-2 flex items-center gap-1.5">
             <Cpu className="w-3.5 h-3.5" /> Fabricated Physical Testbed Prototype
           </div>

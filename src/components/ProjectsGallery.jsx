@@ -36,19 +36,21 @@ export default function ProjectsGallery({ activeSkill }) {
   };
 
   return (
-    <section id="projects" className="py-14 border-b border-zinc-200 dark:border-white/[0.08] lab-grid-bg">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-        <div className="space-y-1">
-          <div className="font-mono text-[11px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-            Hardware &amp; Engineering · Click any project to inspect CAD, specs &amp; team attribution
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
-            Hardware, CAD &amp; Systems Gallery
+    <section id="projects" className="py-16 border-b border-line">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="space-y-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-accent">
+            Hardware, Software &amp; Blueprints
+          </p>
+          <h2 className="font-serif text-3xl font-medium text-ink tracking-tight">
+            Selected Engineering Builds
           </h2>
+          <p className="text-sm text-muted">
+            Click any card to open high-resolution photos, CAD schematics, specs, and explicit team/lab hardware boundaries.
+          </p>
         </div>
 
-        {/* Minimalist Gallery Grid (Details, Specs & Attribution open in Modal) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {projects.map((proj) => {
             const hasImg = proj.images && proj.images.length > 0;
             const isHighlighted =
@@ -69,67 +71,57 @@ export default function ProjectsGallery({ activeSkill }) {
                     openModal(proj);
                   }
                 }}
-                className={`group cursor-pointer rounded-xl border bg-white dark:bg-[#09090c] overflow-hidden flex flex-col transition ${
+                className={`group cursor-pointer rounded-xl border bg-surface overflow-hidden flex flex-col transition hover:shadow-md ${
                   isHighlighted
-                    ? 'border-sky-500 ring-2 ring-sky-500/30'
+                    ? 'border-accent ring-2 ring-accent/25'
                     : isDimmed
-                    ? 'opacity-45 border-zinc-200 dark:border-white/[0.07]'
-                    : 'border-zinc-200 dark:border-white/[0.09] hover:border-zinc-400 dark:hover:border-white/25'
+                    ? 'opacity-45 border-line'
+                    : 'border-line hover:border-accent/50'
                 }`}
               >
-                <div className="relative h-36 bg-black overflow-hidden border-b border-zinc-200 dark:border-white/[0.07]">
+                <div className="relative h-36 bg-subtle overflow-hidden border-b border-line">
                   {hasImg ? (
                     <>
                       <img
                         src={assetUrl(proj.images[0].src)}
                         alt={proj.title}
-                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
                       />
-                      <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 text-zinc-200 text-[10px] font-mono flex items-center gap-1 border border-white/10">
-                        <ZoomIn className="w-3 h-3 text-sky-400" />
-                        <span>{proj.images.length}</span>
-                      </div>
+                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono inline-flex items-center gap-1">
+                        <ZoomIn className="w-3 h-3" />
+                        {proj.images.length}
+                      </span>
                     </>
                   ) : (
                     <ProjectBlueprintSvg type={proj.blueprintType} className="w-full h-full object-cover" />
                   )}
-                  <div className="absolute bottom-2 left-2.5 flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-zinc-200 border border-white/10">
-                      {proj.category}
-                    </span>
-                    {isHighlighted && (
-                      <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-500 text-zinc-950">
-                        {activeSkill}
-                      </span>
-                    )}
-                  </div>
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
-                      <span>{proj.period}</span>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-muted">
+                      <span>{proj.category}</span>
                       {proj.roleBadge && (
                         <span
-                          className={`px-1.5 py-0.5 rounded border truncate max-w-[165px] ${
+                          className={`px-1.5 py-0.5 rounded border truncate max-w-[155px] ${
                             isTeam
-                              ? 'border-amber-500/30 text-amber-600 dark:text-amber-300 bg-amber-500/10'
-                              : 'border-white/10 text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-white/[0.04]'
+                              ? 'border-clay/35 bg-clay/10 text-clay'
+                              : 'border-line bg-subtle text-muted'
                           }`}
                         >
                           {proj.roleBadge}
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-1.5 font-display font-semibold text-sm text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition leading-snug">
+                    <h3 className="font-medium text-sm text-ink group-hover:text-accent transition leading-snug">
                       {proj.title}
                     </h3>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 dark:text-zinc-500 pt-2 border-t border-zinc-100 dark:border-white/[0.05]">
-                    <span className="truncate">{proj.specs[0]}</span>
-                    <span className="inline-flex items-center gap-0.5 text-zinc-600 dark:text-zinc-300 group-hover:text-sky-400 shrink-0">
-                      Inspect <ArrowUpRight className="w-3 h-3" />
+                  <div className="flex items-center justify-between text-[11px] font-mono text-muted pt-2 border-t border-line">
+                    <span className="truncate">{proj.period}</span>
+                    <span className="inline-flex items-center gap-0.5 text-ink group-hover:text-accent shrink-0">
+                      Open <ArrowUpRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
@@ -139,29 +131,30 @@ export default function ProjectsGallery({ activeSkill }) {
         </div>
       </div>
 
-      {/* Lightbox Modal (Houses All Project Details, Attribution & Specs) */}
+      {/* Lightbox Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
           onClick={() => setSelectedProject(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl max-h-[90vh] rounded-2xl border border-zinc-200 dark:border-white/[0.12] bg-white dark:bg-[#08080a] overflow-hidden flex flex-col shadow-2xl"
+            className="w-full max-w-4xl max-h-[90vh] rounded-2xl border border-line bg-surface overflow-hidden flex flex-col shadow-2xl"
           >
-            <div className="px-5 py-4 border-b border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] flex items-center justify-between gap-4">
+            <div className="px-5 py-4 border-b border-line bg-subtle/40 flex items-center justify-between gap-4">
               <div>
-                <div className="font-mono text-xs text-sky-600 dark:text-sky-400">
+                <div className="font-mono text-xs text-accent">
                   {selectedProject.category} · {selectedProject.period}
                 </div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-zinc-900 dark:text-white">
+                <h3 className="font-serif text-lg sm:text-xl font-medium text-ink">
                   {selectedProject.title}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close modal"
-                className="p-2 rounded-lg border border-zinc-300 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-white/10"
+                className="p-2 rounded-lg border border-line text-muted hover:text-ink transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -170,7 +163,7 @@ export default function ProjectsGallery({ activeSkill }) {
             <div className="p-5 overflow-y-auto space-y-5">
               {selectedProject.images.length > 0 ? (
                 <div className="space-y-3">
-                  <div className="relative rounded-xl overflow-hidden bg-black border border-white/10">
+                  <div className="relative rounded-xl overflow-hidden bg-subtle border border-line">
                     <img
                       src={assetUrl(selectedProject.images[imgIndex].src)}
                       alt={selectedProject.images[imgIndex].caption}
@@ -179,25 +172,27 @@ export default function ProjectsGallery({ activeSkill }) {
                     {selectedProject.images.length > 1 && (
                       <>
                         <button
+                          type="button"
                           onClick={() =>
                             setImgIndex((i) => (i - 1 + selectedProject.images.length) % selectedProject.images.length)
                           }
                           aria-label="Previous image"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-white border border-white/15 hover:bg-sky-500 hover:text-black transition"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 text-white hover:bg-accent transition"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => setImgIndex((i) => (i + 1) % selectedProject.images.length)}
                           aria-label="Next image"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-white border border-white/15 hover:bg-sky-500 hover:text-black transition"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/65 text-white hover:bg-accent transition"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </button>
                       </>
                     )}
                   </div>
-                  <p className="text-xs font-mono text-center text-zinc-500 dark:text-zinc-400">
+                  <p className="text-xs font-mono text-center text-muted">
                     [{imgIndex + 1}/{selectedProject.images.length}] {selectedProject.images[imgIndex].caption}
                   </p>
                   {selectedProject.images.length > 1 && (
@@ -205,9 +200,10 @@ export default function ProjectsGallery({ activeSkill }) {
                       {selectedProject.images.map((im, idx) => (
                         <button
                           key={im.src}
+                          type="button"
                           onClick={() => setImgIndex(idx)}
                           className={`w-16 h-11 rounded-lg overflow-hidden border-2 transition ${
-                            idx === imgIndex ? 'border-sky-400' : 'border-transparent opacity-55 hover:opacity-100'
+                            idx === imgIndex ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
                           }`}
                         >
                           <img src={assetUrl(im.src)} alt="" className="w-full h-full object-cover" />
@@ -217,16 +213,16 @@ export default function ProjectsGallery({ activeSkill }) {
                   )}
                 </div>
               ) : (
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-black">
+                <div className="rounded-xl overflow-hidden border border-line bg-subtle">
                   <ProjectBlueprintSvg type={selectedProject.blueprintType} className="w-full max-h-[300px]" />
                 </div>
               )}
 
               {selectedProject.ownershipNote && (
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-zinc-700 dark:text-zinc-200 flex items-start gap-2.5 leading-relaxed">
-                  <Users className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="rounded-xl border border-clay/30 bg-clay/10 p-3.5 text-xs text-ink flex items-start gap-2.5 leading-relaxed">
+                  <Users className="w-4 h-4 text-clay shrink-0 mt-0.5" />
                   <div>
-                    <strong className="font-mono uppercase text-[11px] block text-amber-700 dark:text-amber-300 mb-0.5">
+                    <strong className="font-mono uppercase text-[11px] block text-clay mb-0.5">
                       Role, Collaborators &amp; Hardware Boundary
                     </strong>
                     {selectedProject.ownershipNote}
@@ -234,13 +230,13 @@ export default function ProjectsGallery({ activeSkill }) {
                 </div>
               )}
 
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{selectedProject.summary}</p>
+              <p className="text-sm text-muted leading-relaxed">{selectedProject.summary}</p>
 
               <div className="flex flex-wrap gap-2">
                 {selectedProject.specs.map((sp) => (
                   <span
                     key={sp}
-                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10"
+                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-subtle text-ink border border-line"
                   >
                     {sp}
                   </span>

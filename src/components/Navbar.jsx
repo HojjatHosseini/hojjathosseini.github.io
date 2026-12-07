@@ -4,10 +4,9 @@ import { profile } from '../data/portfolioData';
 import { assetUrl } from '../utils/asset';
 
 const NAV_LINKS = [
-  { id: 'thesis', label: 'Thesis', href: '#thesis' },
-  { id: 'publications', label: 'Publications', href: '#publications' },
+  { id: 'timeline', label: 'Timeline', href: '#timeline' },
   { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'cv', label: 'CV & Skills', href: '#cv' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
 ];
 
 export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSkill }) {
@@ -31,13 +30,13 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 dark:border-white/[0.08] bg-white/85 dark:bg-[#050507]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-zinc-900 border border-zinc-300 dark:border-white/15 flex items-center justify-center font-mono text-[11px] font-bold text-zinc-100 group-hover:border-white/40 transition">
+          <span className="w-7 h-7 rounded-lg bg-accent text-white dark:text-[#14171a] font-serif font-semibold text-xs flex items-center justify-center">
             HH
-          </div>
-          <span className="font-display font-semibold text-zinc-900 dark:text-zinc-100 tracking-tight text-sm">
+          </span>
+          <span className="font-serif font-medium text-ink text-base tracking-tight">
             {profile.name}
           </span>
         </a>
@@ -51,8 +50,8 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
                 href={item.href}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${
                   isActive
-                    ? 'text-zinc-950 bg-zinc-200/80 dark:text-white dark:bg-white/[0.09]'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/[0.04]'
+                    ? 'bg-subtle text-ink'
+                    : 'text-muted hover:text-ink hover:bg-subtle/60'
                 }`}
               >
                 {item.label}
@@ -64,8 +63,9 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
         <div className="flex items-center gap-2">
           {activeSkill && (
             <button
+              type="button"
               onClick={() => setActiveSkill(null)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-accent/15 text-accent border border-accent/30 hover:bg-accent/25 transition"
               title="Clear skill filter"
             >
               <span>Filter: {activeSkill}</span>
@@ -77,24 +77,27 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
             href={assetUrl(profile.cvUrl)}
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 transition"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-line bg-surface text-ink hover:border-accent/60 transition"
           >
-            <FileDown className="w-3.5 h-3.5" />
+            <FileDown className="w-3.5 h-3.5 text-accent" />
             <span>Resume PDF</span>
           </a>
 
           <button
+            type="button"
             onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle theme"
-            className="p-1.5 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25 transition"
+            aria-label="Toggle color theme"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-line bg-surface text-muted hover:text-ink hover:border-accent/50 transition text-xs"
           >
-            {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            {darkMode ? <Sun className="w-3.5 h-3.5 text-clay" /> : <Moon className="w-3.5 h-3.5 text-accent" />}
+            <span className="hidden sm:inline font-mono text-[11px]">{darkMode ? 'Light' : 'Dark'}</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
-            className="md:hidden p-1.5 rounded-md border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200"
+            className="md:hidden p-1.5 rounded-md border border-line bg-surface text-ink"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -102,13 +105,13 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-[#050507] px-4 py-3 space-y-1">
+        <div className="md:hidden border-t border-line bg-surface px-4 py-3 space-y-1">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-md text-sm text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-white/[0.05]"
+              className="block px-3 py-2 rounded-md text-sm text-ink hover:bg-subtle"
             >
               {item.label}
             </a>
@@ -117,7 +120,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSkill, setActiveSk
             href={assetUrl(profile.cvUrl)}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-sky-600 dark:text-sky-400"
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium text-accent"
           >
             <FileDown className="w-4 h-4" />
             Download Resume (PDF)

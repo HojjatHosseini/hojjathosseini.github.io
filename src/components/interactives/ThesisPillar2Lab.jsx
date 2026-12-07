@@ -148,7 +148,7 @@ export default function ThesisPillar2Lab() {
     <div className="space-y-6">
       {/* Top Controls */}
       <div className="grid lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-3">
+        <div className="lg:col-span-7 rounded-2xl border border-line bg-surface p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400 font-bold">
               5-Stage Staircase Taguchi Stepper
@@ -169,7 +169,7 @@ export default function ThesisPillar2Lab() {
                   setStageIdx(0);
                   setIncludeS73(false);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono border border-zinc-300 dark:border-white/[0.12] text-zinc-600 dark:text-zinc-300"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono border border-line text-muted"
               >
                 <RotateCcw className="w-3 h-3" /> Reset
               </button>
@@ -187,7 +187,7 @@ export default function ThesisPillar2Lab() {
                 className={`py-1.5 rounded-lg font-mono text-xs border transition ${
                   compareMethod === 'taguchi19' && stageIdx === st.id
                     ? 'bg-emerald-500 text-zinc-950 border-emerald-500 font-bold'
-                    : 'bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.12]'
+                    : 'bg-bg text-muted border-line'
                 }`}
               >
                 {st.id === 0 ? 'Init' : `S${st.id}`}
@@ -195,11 +195,11 @@ export default function ThesisPillar2Lab() {
             ))}
           </div>
 
-          <div className="rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-white/[0.12] p-3">
-            <div className="font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">
+          <div className="rounded-xl bg-bg border border-line p-3">
+            <div className="font-semibold text-xs sm:text-sm text-ink">
               {compareMethod === 'taguchi19' ? stage.title : `${comp.name} (${comp.sensors} sensors across ${comp.strips} strips)`}
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+            <p className="text-xs text-muted mt-1 leading-relaxed">
               {compareMethod === 'taguchi19'
                 ? stage.desc
                 : `Requires routing ${comp.strips} physical ribbon cables (${comp.cut}% port savings). Dev ResNet: ${comp.devResNet}% · Frozen Day-4: ${comp.d4ResNet}% · Search cost: ${comp.time}.${
@@ -212,9 +212,9 @@ export default function ThesisPillar2Lab() {
         </div>
 
         {/* S73 Trap & Live Telemetry */}
-        <div className="lg:col-span-5 rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 flex flex-col justify-between gap-3">
+        <div className="lg:col-span-5 rounded-2xl border border-line bg-surface p-4 flex flex-col justify-between gap-3">
           <div className="grid grid-cols-3 gap-2 font-mono text-center">
-            <div className="rounded-xl bg-white dark:bg-zinc-950 p-2.5 border border-zinc-200 dark:border-white/[0.12]">
+            <div className="rounded-xl bg-bg p-2.5 border border-line">
               <div className="text-[10px] text-zinc-500">Active Sensors</div>
               <div className="text-lg font-bold text-sky-500">
                 {compareMethod === 'taguchi19'
@@ -224,13 +224,13 @@ export default function ThesisPillar2Lab() {
                   : comp.sensors}
               </div>
             </div>
-            <div className="rounded-xl bg-white dark:bg-zinc-950 p-2.5 border border-zinc-200 dark:border-white/[0.12]">
+            <div className="rounded-xl bg-bg p-2.5 border border-line">
               <div className="text-[10px] text-zinc-500">Wiring Cut</div>
               <div className="text-lg font-bold text-emerald-500">
                 {compareMethod === 'taguchi19' ? stage.portsCut : comp.cut}%
               </div>
             </div>
-            <div className="rounded-xl bg-white dark:bg-zinc-950 p-2.5 border border-zinc-200 dark:border-white/[0.12]">
+            <div className="rounded-xl bg-bg p-2.5 border border-line">
               <div className="text-[10px] text-zinc-500">Day-4 F1</div>
               <div
                 className={`text-lg font-bold ${
@@ -251,7 +251,7 @@ export default function ThesisPillar2Lab() {
             className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 transition ${
               includeS73
                 ? 'bg-rose-500/15 border-rose-500 text-rose-600 dark:text-rose-300'
-                : 'bg-white dark:bg-zinc-950 border-zinc-300 dark:border-white/[0.12] text-zinc-700 dark:text-zinc-200 hover:border-amber-500'
+                : 'bg-bg border-line text-ink hover:border-amber-500'
             }`}
           >
             <span className="flex items-center gap-2 text-left">
@@ -262,7 +262,7 @@ export default function ThesisPillar2Lab() {
                   : 'Test Overfitting Discovery: Toggle Sensor S73 (+0.018 dB)'}
               </span>
             </span>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-900">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-subtle">
               {includeS73 ? 'ON' : 'OFF'}
             </span>
           </button>
@@ -270,7 +270,7 @@ export default function ThesisPillar2Lab() {
       </div>
 
       {/* Unrolled 8 x 10 Socket Matrix */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-[#070709] p-4 sm:p-5 text-zinc-100 space-y-4">
+      <div className="rounded-2xl border border-line bg-[#1c1e23] p-4 sm:p-5 text-zinc-100 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-mono text-xs text-sky-400">
             <Cable className="w-4 h-4" />
@@ -280,7 +280,7 @@ export default function ThesisPillar2Lab() {
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-500" /> Selected</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-sky-500/50" /> Locked Baseline</span>
             <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-rose-500" /> Noise / Trap</span>
-            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-zinc-900 border border-white/[0.12]" /> Pruned / Cable Cut</span>
+            <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#252830] border border-[#3a3d47]" /> Pruned / Cable Cut</span>
           </div>
         </div>
 
@@ -309,7 +309,7 @@ export default function ThesisPillar2Lab() {
                   className={`w-12 text-center font-mono text-[9px] py-1 rounded border shrink-0 ${
                     stripActive
                       ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
-                      : 'bg-zinc-950 border-white/[0.09] text-zinc-600'
+                      : 'bg-[#23262c] border-[#33363f] text-zinc-600'
                   }`}
                 >
                   {stripActive ? 'WIRED' : 'CUT'}
@@ -322,13 +322,13 @@ export default function ThesisPillar2Lab() {
                     const cls = {
                       selected: 'bg-emerald-500 text-zinc-950 font-bold shadow shadow-emerald-500/30',
                       locked: 'bg-sky-500/30 text-sky-200 border border-sky-500/50',
-                      baseline: 'bg-zinc-900 text-zinc-300 border border-white/[0.12]',
+                      baseline: 'bg-[#252830] text-zinc-300 border border-[#3a3d47]',
                       scattered: 'bg-amber-400 text-zinc-950 font-bold',
                       'strip-occupied': 'bg-amber-500/10 text-zinc-500 border border-amber-500/20',
                       noise: 'bg-rose-500/25 text-rose-300 border border-rose-500/50',
                       trap: 'bg-rose-500 text-white font-bold animate-pulse',
-                      pruned: 'bg-zinc-950 text-zinc-600 border border-white/[0.09]',
-                      off: 'bg-[#070709] text-zinc-700 border border-slate-900',
+                      pruned: 'bg-[#23262c] text-zinc-600 border border-[#33363f]',
+                      off: 'bg-[#1c1e23] text-zinc-700 border border-slate-900',
                     }[st];
 
                     return (
@@ -349,13 +349,13 @@ export default function ThesisPillar2Lab() {
       </div>
 
       {/* SOTA Benchmark Switcher */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0d0d11] p-4 space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-display font-bold text-sm text-zinc-900 dark:text-white flex items-center gap-2">
+          <h4 className="font-display font-bold text-sm text-ink flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             Compare Wiring Footprint vs. SOTA Feature Selectors (Thesis Table 6-8)
           </h4>
-          <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+          <span className="font-mono text-[11px] text-muted">
             Click any method to visualize socket cable routing above
           </span>
         </div>
@@ -368,10 +368,10 @@ export default function ThesisPillar2Lab() {
               className={`p-3 rounded-xl border text-left transition ${
                 compareMethod === m.id
                   ? 'bg-sky-500/15 border-sky-500'
-                  : 'bg-white dark:bg-zinc-950 border-zinc-200 dark:border-white/[0.12] hover:border-sky-500/50'
+                  : 'bg-bg border-line hover:border-sky-500/50'
               }`}
             >
-              <div className="text-xs font-bold text-zinc-900 dark:text-white truncate">{m.name}</div>
+              <div className="text-xs font-bold text-ink truncate">{m.name}</div>
               <div className="mt-1 flex items-center justify-between font-mono text-[11px]">
                 <span className="text-zinc-500">{m.sensors}s / {m.strips} strips</span>
                 <span className={m.cut >= 50 ? 'text-emerald-500 font-bold' : 'text-rose-400'}>-{m.cut}% ports</span>

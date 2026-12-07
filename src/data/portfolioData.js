@@ -19,7 +19,7 @@ export const profile = {
     orcid: '',
     researchGate: '',
     twitter: '',
-    website: 'https://ithenoa.github.io',
+    website: 'https://hojjathosseini.github.io',
   },
   languages: [
     { name: 'Persian', level: 'Native' },
