@@ -160,17 +160,10 @@ function SelectedDetailPanel({
   selected,
   onClose,
   onSelectByKey,
+  onOpenFullView,
   copiedId,
   onCopyBibtex,
 }) {
-  const [imgIdx, setImgIdx] = useState(0);
-  const [showScope, setShowScope] = useState(false);
-
-  useEffect(() => {
-    setImgIdx(0);
-    setShowScope(false);
-  }, [selected?.key]);
-
   if (!selected) return null;
 
   return (
@@ -239,35 +232,13 @@ function SelectedDetailPanel({
           <div>
             <button
               type="button"
-              onClick={() => setShowScope(!showScope)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-line bg-subtle text-ink hover:border-accent/50 transition"
+              onClick={onOpenFullView}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-accent text-white dark:text-[#14171a] hover:opacity-90 transition"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-accent" />
-              <span>{showScope ? 'Hide Table 1-1 Scope' : 'View Table 1-1 Thesis Scope & Credit'}</span>
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Open Full Thesis Scope & Table 1-1</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
-
-            {showScope && (
-              <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-bg">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-line text-[10px] font-mono uppercase text-muted">
-                      <th className="py-2 px-3">Subsystem</th>
-                      <th className="py-2 px-3">Thesis Scope</th>
-                      <th className="py-2 px-3">External / Lab Credit</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line">
-                    {thesisMeta.scopeTable.map((row) => (
-                      <tr key={row.subsystem}>
-                        <td className="py-2 px-3 font-medium text-ink">{row.subsystem}</td>
-                        <td className="py-2 px-3 text-muted">{row.inScope}</td>
-                        <td className="py-2 px-3 text-muted">{row.externalCredit}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         </div>
       )}
@@ -312,16 +283,25 @@ function SelectedDetailPanel({
               ))}
             </div>
 
-            {/* Embedded Interactive Lab */}
-            <div className="rounded-xl border border-line bg-bg p-3 sm:p-4">
-              <div className="flex items-center gap-2 text-xs font-mono text-accent mb-3">
-                <Sliders className="w-3.5 h-3.5" />
-                <span>Interactive Thesis Workbench</span>
+            {/* Launch Full-Width Dedicated Workbench */}
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/10 p-3.5">
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-ink">
+                  Interactive Thesis Workbench Available
+                </div>
+                <div className="text-[11px] text-muted">
+                  Opens in a dedicated full-width view for charts, XAI radars & parameter controls.
+                </div>
               </div>
-              {p.id === 'pillar-1' && <ThesisPillar1Lab />}
-              {p.id === 'pillar-2' && <ThesisPillar2Lab />}
-              {p.id === 'pillar-3' && <ThesisPillar3Lab />}
-              {p.id === 'pillar-4' && <ThesisPillar4Lab />}
+              <button
+                type="button"
+                onClick={onOpenFullView}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-accent text-white dark:text-[#14171a] hover:opacity-90 transition shrink-0"
+              >
+                <Sliders className="w-3.5 h-3.5" />
+                <span>Open Full Workbench</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         );
@@ -432,14 +412,24 @@ function SelectedDetailPanel({
             </div>
 
             {pub.hasInteractive && (
-              <div className="rounded-xl border border-line bg-bg p-3 sm:p-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-accent mb-3">
-                  <Sliders className="w-3.5 h-3.5" />
-                  <span>Interactive Paper Explorer</span>
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/10 p-3.5">
+                <div className="min-w-0">
+                  <div className="text-xs font-medium text-ink">
+                    Interactive Paper Explorer Available
+                  </div>
+                  <div className="text-[11px] text-muted">
+                    Launch full-width simulation & data explorer in a dedicated view.
+                  </div>
                 </div>
-                {pub.interactiveKey === 'sodfnn' && <SodfnnPaperLab />}
-                {pub.interactiveKey === 'emulator' && <EmulatorPaperLab />}
-                {pub.interactiveKey === 'icrom' && <IcromPaperLab />}
+                <button
+                  type="button"
+                  onClick={onOpenFullView}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-accent text-white dark:text-[#14171a] hover:opacity-90 transition shrink-0"
+                >
+                  <Sliders className="w-3.5 h-3.5" />
+                  <span>Open Full Explorer</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             )}
           </div>
@@ -506,76 +496,6 @@ function SelectedDetailPanel({
               <p className="text-xs text-muted mt-0.5">{proj.category}</p>
             </div>
 
-            {/* Visual Stage: Photos or SVG Blueprint */}
-            <div className="rounded-lg border border-line bg-bg overflow-hidden">
-              {images.length > 0 ? (
-                <div className="relative">
-                  <img
-                    src={assetUrl(images[imgIdx]?.src || images[0].src)}
-                    alt={images[imgIdx]?.caption || proj.title}
-                    className="w-full h-64 sm:h-72 object-contain p-2 mx-auto"
-                  />
-                  {images.length > 1 && (
-                    <div className="flex items-center justify-between px-3 py-2 border-t border-line bg-surface/90 text-xs">
-                      <span className="text-muted truncate pr-2">
-                        {images[imgIdx]?.caption}
-                      </span>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => setImgIdx((imgIdx - 1 + images.length) % images.length)}
-                          className="p-1 rounded border border-line hover:border-accent text-ink"
-                          aria-label="Previous image"
-                        >
-                          <ChevronLeft className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="font-mono text-[11px] text-muted px-1">
-                          {imgIdx + 1}/{images.length}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setImgIdx((imgIdx + 1) % images.length)}
-                          className="p-1 rounded border border-line hover:border-accent text-ink"
-                          aria-label="Next image"
-                        >
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="p-3">
-                  <ProjectBlueprintSvg type={proj.blueprintType} />
-                </div>
-              )}
-            </div>
-
-            <p className="text-sm text-ink/90 leading-relaxed">{proj.summary}</p>
-
-            {proj.ownershipNote && (
-              <div className="p-3.5 rounded-lg border border-line bg-bg space-y-1">
-                <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-clay">
-                  <Info className="w-3.5 h-3.5" />
-                  <span>Ownership & Lab Attribution</span>
-                </div>
-                <p className="text-xs text-muted leading-relaxed">{proj.ownershipNote}</p>
-              </div>
-            )}
-
-            {proj.specs && proj.specs.length > 0 && (
-              <div className="grid sm:grid-cols-2 gap-2">
-                {proj.specs.map((spec, idx) => (
-                  <div
-                    key={idx}
-                    className="p-2.5 rounded-lg border border-line bg-bg text-xs text-ink/85"
-                  >
-                    {spec}
-                  </div>
-                ))}
-              </div>
-            )}
-
             {proj.skills && (
               <div className="flex flex-wrap gap-1.5">
                 {proj.skills.map((s) => (
@@ -588,10 +508,304 @@ function SelectedDetailPanel({
                 ))}
               </div>
             )}
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={onOpenFullView}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-accent/50 bg-accent/10 text-accent hover:bg-accent hover:text-white dark:hover:text-[#14171a] transition"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Open Full Visuals & Engineering Specs</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         );
       })()}
     </section>
+  );
+}
+
+function FullPageDetailView({ selected, onClose, onSelectByKey, copiedId, onCopyBibtex }) {
+  const [imgIdx, setImgIdx] = useState(0);
+
+  useEffect(() => {
+    setImgIdx(0);
+  }, [selected?.key]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  if (!selected) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={selected.title}
+      className="fixed inset-0 z-50 overflow-y-auto bg-bg"
+    >
+      {/* Dedicated Top Bar */}
+      <div className="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-line bg-surface text-ink hover:border-accent/60 transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-accent" />
+            <span>Back to Timeline CV</span>
+          </button>
+
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-muted truncate">
+            <span className={`w-2 h-2 rounded-full ${selected.dotClass || 'bg-accent'}`} />
+            <span className="text-accent uppercase">{selected.categoryLabel}</span>
+            <span>·</span>
+            <span className="truncate max-w-md text-ink">{selected.title}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close full view"
+            className="p-1.5 rounded-lg border border-line bg-surface text-muted hover:text-ink transition"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Wide Content Container */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        {selected.kind === 'msc-thesis' && (
+          <div className="space-y-6">
+            <div className="rounded-xl border border-line bg-surface p-6 space-y-3">
+              <div className="text-xs font-mono text-accent uppercase tracking-wider">
+                {thesisMeta.degree} · {thesisMeta.institution} · {thesisMeta.date}
+              </div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
+                {thesisMeta.title}
+              </h1>
+              <p className="text-xs text-muted">
+                Supervisors: {thesisMeta.supervisors} · Advisor: {thesisMeta.advisor}
+              </p>
+              <p className="text-sm text-ink/90 leading-relaxed max-w-4xl">{thesisMeta.summary}</p>
+            </div>
+
+            <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Table 1-1 · Verified Thesis Scope & Lab Attribution</span>
+              </div>
+              <div className="overflow-x-auto rounded-lg border border-line bg-bg">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-[11px] font-mono uppercase text-muted">
+                      <th className="py-2.5 px-4">Subsystem</th>
+                      <th className="py-2.5 px-4">Thesis Scope (My Work)</th>
+                      <th className="py-2.5 px-4">External / Lab Credit</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {thesisMeta.scopeTable.map((row) => (
+                      <tr key={row.subsystem}>
+                        <td className="py-3 px-4 font-medium text-ink">{row.subsystem}</td>
+                        <td className="py-3 px-4 text-ink/85">{row.inScope}</td>
+                        <td className="py-3 px-4 text-muted">{row.externalCredit}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {thesisMeta.pillars.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onSelectByKey(p.id)}
+                  className="text-left p-4 rounded-xl border border-line bg-surface hover:border-accent transition"
+                >
+                  <div className="text-[11px] font-mono text-accent">
+                    Pillar {p.number} · {p.headlineMetric}
+                  </div>
+                  <div className="text-sm font-medium text-ink mt-1">{p.shortTitle}</div>
+                  <div className="text-xs text-muted mt-1">{p.subtitle}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {selected.kind === 'pillar' && (() => {
+          const p = selected.data;
+          return (
+            <div className="space-y-6">
+              <div className="rounded-xl border border-line bg-surface p-6 space-y-3">
+                <div className="text-xs font-mono text-accent">
+                  Chapter Pillar {p.number} · {p.headlineMetric}
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">{p.title}</h1>
+                <p className="text-sm text-muted">{p.subtitle}</p>
+                <p className="text-sm text-ink/90 leading-relaxed max-w-4xl">{p.summary}</p>
+              </div>
+
+              <div className="rounded-xl border border-line bg-surface p-4 sm:p-6">
+                {p.id === 'pillar-1' && <ThesisPillar1Lab />}
+                {p.id === 'pillar-2' && <ThesisPillar2Lab />}
+                {p.id === 'pillar-3' && <ThesisPillar3Lab />}
+                {p.id === 'pillar-4' && <ThesisPillar4Lab />}
+              </div>
+            </div>
+          );
+        })()}
+
+        {selected.kind === 'publication' && (() => {
+          const pub = selected.data;
+          return (
+            <div className="space-y-6">
+              <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-accent/15 text-accent border border-accent/30">
+                    {pub.authorRole}
+                  </span>
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-subtle border border-line text-muted">
+                    {pub.type} · {pub.status} · {pub.year}
+                  </span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">{pub.title}</h1>
+                <p className="text-sm text-muted">{pub.authors}</p>
+                <p className="text-xs font-mono text-ink/80">{pub.venue}</p>
+                <div className="p-4 rounded-lg border border-line bg-bg text-sm text-ink/90">
+                  <span className="font-mono text-xs text-accent uppercase mr-2">Role & Credit:</span>
+                  {pub.myContribution}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {pub.codeUrl && (
+                    <a
+                      href={pub.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-accent text-white dark:text-[#14171a]"
+                    >
+                      <Code2 className="w-3.5 h-3.5" />
+                      <span>GitHub Code</span>
+                    </a>
+                  )}
+                  {pub.paperUrl && (
+                    <a
+                      href={pub.paperUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-line bg-subtle text-ink"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-accent" />
+                      <span>{pub.doi ? `DOI: ${pub.doi}` : 'Read Paper'}</span>
+                    </a>
+                  )}
+                  {pub.bibtex && (
+                    <button
+                      type="button"
+                      onClick={() => onCopyBibtex(pub.id, pub.bibtex)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-line bg-subtle text-ink"
+                    >
+                      {copiedId === pub.id ? <Check className="w-3.5 h-3.5 text-accent" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedId === pub.id ? 'BibTeX Copied' : 'Copy BibTeX'}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {pub.hasInteractive && (
+                <div className="rounded-xl border border-line bg-surface p-4 sm:p-6">
+                  {pub.interactiveKey === 'sodfnn' && <SodfnnPaperLab />}
+                  {pub.interactiveKey === 'emulator' && <EmulatorPaperLab />}
+                  {pub.interactiveKey === 'icrom' && <IcromPaperLab />}
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+        {selected.kind === 'project' && (() => {
+          const proj = selected.data;
+          const images = proj.images || [];
+          return (
+            <div className="space-y-6">
+              <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-accent/15 text-accent border border-accent/30">
+                    {proj.roleBadge}
+                  </span>
+                  <span className="text-xs font-mono text-muted">{proj.period} · {proj.category}</span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">{proj.title}</h1>
+                <p className="text-sm text-ink/90 leading-relaxed max-w-4xl">{proj.summary}</p>
+                {proj.ownershipNote && (
+                  <div className="p-4 rounded-lg border border-line bg-bg text-xs sm:text-sm text-muted">
+                    <span className="font-mono text-clay uppercase mr-2">Attribution:</span>
+                    {proj.ownershipNote}
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-line bg-surface p-4 sm:p-6">
+                {images.length > 0 ? (
+                  <div className="space-y-3">
+                    <img
+                      src={assetUrl(images[imgIdx]?.src || images[0].src)}
+                      alt={images[imgIdx]?.caption || proj.title}
+                      className="w-full max-h-[520px] object-contain mx-auto rounded-lg bg-bg"
+                    />
+                    {images.length > 1 && (
+                      <div className="flex items-center justify-between text-xs pt-2">
+                        <span className="text-muted">{images[imgIdx]?.caption}</span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setImgIdx((imgIdx - 1 + images.length) % images.length)}
+                            className="px-2.5 py-1 rounded border border-line bg-bg text-ink hover:border-accent"
+                          >
+                            Prev
+                          </button>
+                          <span className="font-mono text-muted">{imgIdx + 1}/{images.length}</span>
+                          <button
+                            type="button"
+                            onClick={() => setImgIdx((imgIdx + 1) % images.length)}
+                            className="px-2.5 py-1 rounded border border-line bg-bg text-ink hover:border-accent"
+                          >
+                            Next
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <ProjectBlueprintSvg type={proj.blueprintType} />
+                )}
+              </div>
+
+              {proj.specs && proj.specs.length > 0 && (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {proj.specs.map((spec, idx) => (
+                    <div key={idx} className="p-3.5 rounded-lg border border-line bg-surface text-xs text-ink/90">
+                      {spec}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()}
+      </div>
+    </div>
   );
 }
 
@@ -604,6 +818,16 @@ export default function InteractiveCvWorkspace({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedBibId, setCopiedBibId] = useState(null);
   const [mobileRail, setMobileRail] = useState('academic'); // 'academic' | 'works'
+  const [fullViewOpen, setFullViewOpen] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('full') === '1';
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (!selectedKey) setFullViewOpen(false);
+  }, [selectedKey]);
 
   // Build unified item registry keyed by unique `key`
   const { leftAcademicItems, leftExperienceItems, rightPublicationItems, rightProjectItems, registry } =
@@ -794,8 +1018,12 @@ export default function InteractiveCvWorkspace({
           {selected && (
             <SelectedDetailPanel
               selected={selected}
-              onClose={() => setSelectedKey(null)}
+              onClose={() => {
+                setFullViewOpen(false);
+                setSelectedKey(null);
+              }}
               onSelectByKey={(key) => setSelectedKey(key)}
+              onOpenFullView={() => setFullViewOpen(true)}
               copiedId={copiedBibId}
               onCopyBibtex={handleCopyBibtex}
             />
@@ -1161,6 +1389,17 @@ export default function InteractiveCvWorkspace({
           />
         </aside>
       </div>
+
+      {/* Dedicated Full-Width Page View for Heavy Labs, Scope Tables & Visuals */}
+      {fullViewOpen && selected && (
+        <FullPageDetailView
+          selected={selected}
+          onClose={() => setFullViewOpen(false)}
+          onSelectByKey={(key) => setSelectedKey(key)}
+          copiedId={copiedBibId}
+          onCopyBibtex={handleCopyBibtex}
+        />
+      )}
     </div>
   );
 }
