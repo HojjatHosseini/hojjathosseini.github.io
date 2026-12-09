@@ -31,6 +31,7 @@ import {
   profile,
   heroStats,
   thesisMeta,
+  bscThesisMeta,
   publications,
   projects,
   timeline,
@@ -191,6 +192,52 @@ function SelectedDetailPanel({
           <span>Back to Overview</span>
         </button>
       </div>
+
+      {/* B.Sc. Thesis Overview */}
+      {selected.kind === 'bsc-thesis' && (
+        <div className="space-y-4">
+          <div>
+            <h2 className="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
+              {bscThesisMeta.title}
+            </h2>
+            <p className="text-xs text-muted mt-1">
+              {bscThesisMeta.degree} · {bscThesisMeta.institution} · {bscThesisMeta.date} · GPA {bscThesisMeta.gpa}
+            </p>
+            <p className="text-xs text-muted mt-0.5">
+              Co-author: {bscThesisMeta.coAuthor} · Supervisor: {bscThesisMeta.supervisor}
+            </p>
+          </div>
+
+          <p className="text-sm text-ink/90 leading-relaxed">{bscThesisMeta.summary}</p>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="p-3 rounded-lg border border-line bg-bg">
+              <div className="font-serif text-base font-semibold text-ink">13.6 s</div>
+              <div className="text-[11px] text-muted">30 cm @ 12V (4.56× faster)</div>
+            </div>
+            <div className="p-3 rounded-lg border border-line bg-bg">
+              <div className="font-serif text-base font-semibold text-ink">47 / 60</div>
+              <div className="text-[11px] text-muted">4-Start Worm Top Score</div>
+            </div>
+            <div className="p-3 rounded-lg border border-line bg-bg">
+              <div className="font-serif text-base font-semibold text-ink">48.5 × 21 mm</div>
+              <div className="text-[11px] text-muted">Vertical & 90° Bends</div>
+            </div>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={onOpenFullView}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-accent text-white dark:text-[#14171a] hover:opacity-90 transition"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Open Full B.Sc. Thesis Benchmarks & Design Matrix</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* M.Sc. Thesis Overview */}
       {selected.kind === 'msc-thesis' && (
@@ -583,6 +630,117 @@ function FullPageDetailView({ selected, onClose, onSelectByKey, copiedId, onCopy
 
       {/* Wide Content Container */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        {selected.kind === 'bsc-thesis' && (
+          <div className="space-y-6">
+            <div className="rounded-xl border border-line bg-surface p-6 space-y-3">
+              <div className="text-xs font-mono text-accent uppercase tracking-wider">
+                {bscThesisMeta.degree} · {bscThesisMeta.institution} · {bscThesisMeta.date}
+              </div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">
+                {bscThesisMeta.title}
+              </h1>
+              <p className="text-xs text-muted">
+                Co-authored with {bscThesisMeta.coAuthor} · Supervised by {bscThesisMeta.supervisor} · GPA {bscThesisMeta.gpa}
+              </p>
+              <p className="text-sm text-ink/90 leading-relaxed max-w-4xl">{bscThesisMeta.summary}</p>
+            </div>
+
+            {/* 30 cm Speed Benchmark */}
+            <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
+              <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                Experimental Speed Benchmark (12V · 30 cm × Ø3.5 cm Pipe)
+              </div>
+              <div className="space-y-3">
+                {bscThesisMeta.speedBenchmarks.map((b) => {
+                  const pct = Math.max(12, Math.round((b.timeSec / 62.0) * 100));
+                  return (
+                    <div key={b.label} className="space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className={`font-medium ${b.winner ? 'text-accent' : 'text-ink'}`}>
+                          {b.label}
+                        </span>
+                        <span className="font-mono text-ink">{b.display}</span>
+                      </div>
+                      <div className="w-full h-2.5 rounded-full bg-bg border border-line overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${b.winner ? 'bg-accent' : 'bg-muted/50'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <div className="text-[11px] text-muted">{b.note}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 5-Concept Engineering Decision Matrix */}
+            <div className="rounded-xl border border-line bg-surface p-6 space-y-4">
+              <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                Chapter 2 · 5-Concept Engineering Decision Matrix (Max 60)
+              </div>
+              <div className="overflow-x-auto rounded-lg border border-line bg-bg">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-[11px] font-mono uppercase text-muted">
+                      <th className="py-2.5 px-3">Prototype Concept</th>
+                      <th className="py-2.5 px-2 text-center">Cost</th>
+                      <th className="py-2.5 px-2 text-center">Simplicity</th>
+                      <th className="py-2.5 px-2 text-center">Speed</th>
+                      <th className="py-2.5 px-2 text-center">Maneuver</th>
+                      <th className="py-2.5 px-2 text-center">Efficiency</th>
+                      <th className="py-2.5 px-2 text-center">Conditions</th>
+                      <th className="py-2.5 px-3 text-right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {bscThesisMeta.designMatrix.map((row) => (
+                      <tr key={row.name} className={row.winner ? 'bg-accent/10 font-medium' : ''}>
+                        <td className="py-2.5 px-3 text-ink">{row.name}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.cost}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.simplicity}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.speed}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.maneuver}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.efficiency}</td>
+                        <td className="py-2.5 px-2 text-center text-muted">{row.conditions}</td>
+                        <td className={`py-2.5 px-3 text-right font-mono ${row.winner ? 'text-accent font-semibold' : 'text-ink'}`}>
+                          {row.total}/60
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Schematic + Appendix Video Links */}
+            <div className="grid lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 rounded-xl border border-line bg-surface p-4">
+                <ProjectBlueprintSvg type="pipe-crawler" />
+              </div>
+              <div className="rounded-xl border border-line bg-surface p-5 space-y-3">
+                <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                  Thesis Appendix Videos
+                </div>
+                <div className="space-y-2">
+                  {bscThesisMeta.videos.map((v) => (
+                    <a
+                      key={v.url}
+                      href={v.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between gap-2 p-3 rounded-lg border border-line bg-bg text-xs text-ink hover:border-accent transition"
+                    >
+                      <span>{v.label}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-accent shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {selected.kind === 'msc-thesis' && (
           <div className="space-y-6">
             <div className="rounded-xl border border-line bg-surface p-6 space-y-3">
@@ -852,11 +1010,11 @@ export default function InteractiveCvWorkspace({
       const academic = [
         bsc && {
           key: 'bsc-degree',
-          kind: 'timeline',
-          categoryLabel: 'Academic Path · B.Sc.',
+          kind: 'bsc-thesis',
+          categoryLabel: 'Academic Path · B.Sc. Thesis',
           yearLabel: shortYear(bsc.period),
           title: 'B.Sc. Mechanical Engineering',
-          subtitle: 'Hakim Sabzevari Univ. · GPA 3.58',
+          subtitle: 'Hakim Sabzevari Univ. · Crawling Robots Thesis',
           badge: '3.58 / 4.00',
           dotClass: 'bg-accent',
           data: bsc,

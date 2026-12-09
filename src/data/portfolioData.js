@@ -419,16 +419,22 @@ export const projects = [
   },
   {
     id: 'pipe-crawler',
-    title: 'Miniature Pipe Inspection Crawling Robot',
+    title: 'Miniature Endoscopy-Oriented Pipe Crawling Robot (B.Sc. Thesis)',
     category: 'Robotics · B.Sc. Thesis',
-    roleBadge: 'Solo B.Sc. Project (10+ Prototypes)',
-    ownershipNote: 'Personal B.Sc. Thesis design, fabrication, and iterative prototyping at Hakim Sabzevari University.',
+    roleBadge: 'B.Sc. Thesis (with S. Akef Golmakan)',
+    ownershipNote:
+      'Joint B.Sc. Thesis by Hojjat Hosseini & Sina Akef Golmakan, supervised by Dr. Abbas Ehsani Seresht at Hakim Sabzevari University (Sep 2022).',
     period: '2021 – 2022 · Hakim Sabzevari University',
     summary:
-      'Designed and fabricated a compact DC-motor and timing-belt driven crawling robot aimed at narrow pipe inspection and future miniaturization toward endoscopic medical devices, refined across 10+ iterative prototypes.',
+      'Designed and fabricated compact tubular crawling robots aimed at active capsule-endoscopy locomotion. Compared an ERM vibration-leg capsule (30 × 13 mm) against 4 single-motor worm-gear + timing-belt crawler generations (SLA resin housing 48.5 × 21 mm, ZGA12 geared DC motor). The winning 4-start Pitch-8 Teflon worm + Pitch-2 belt prototype achieved 13.6 s over 30 cm at 12V (4.56× faster than Pitch-2 single-start) and navigated horizontal, vertical, and 90° curved tubes.',
     images: [],
     blueprintType: 'pipe-crawler',
-    specs: ['DC Motor + Timing Belt', '10+ Iterative Prototypes', 'Endoscopy-Oriented Scaling', 'SolidWorks + 3D Printing'],
+    specs: [
+      '48.5 × 21 mm Resin Body · ZGA12 Motor',
+      '4-Start Pitch-8 Worm + Pitch-2 Belt',
+      '13.6 s / 30 cm @ 12V (4.56× Speedup)',
+      '47/60 Top Score · Vertical & 90° Bends',
+    ],
     skills: ['SolidWorks', '3D Printing', 'Robotics'],
   },
   {
@@ -503,14 +509,14 @@ export const timeline = [
       'Full product-development cycle fabrication of a DNA extraction device—from CAD modeling to sheet metal work and electrical wiring.',
   },
   {
-    period: 'Sep 2018 – May 2022',
+    period: 'Sep 2018 – Sep 2022',
     type: 'Education',
     title: 'B.Sc. in Mechanical Engineering',
     org: 'Hakim Sabzevari University (HSU)',
     orgUrl: '',
     location: 'Sabzevar, Iran · GPA: 3.58',
     details:
-      'Thesis: Development of Crawling Robots (10+ prototype iterations). Focus: Robotic Design (SolidWorks), 3D Printing, and Prototyping.',
+      'Thesis: Development of Crawling Robots (توسعه ربات‌های خزنده) — co-authored with Sina Akef Golmakan, supervised by Dr. Abbas Ehsani Seresht. Engineered 5 capsule/worm-gear timing-belt crawler concepts; winning 4-start Pitch-8 worm + Pitch-2 belt crawler reached 13.6 s / 30 cm at 12V and traversed vertical & 90° bends.',
   },
   {
     period: 'Jul 2021 – Aug 2021',
@@ -570,3 +576,49 @@ export const skillGroups = [
     ],
   },
 ];
+
+export const bscThesisMeta = {
+  title: 'Development of Crawling Robots for Tubular & Endoscopy-Oriented Locomotion',
+  persianTitle: 'توسعه ربات‌های خزنده',
+  degree: 'B.Sc. in Mechanical Engineering',
+  institution: 'Hakim Sabzevari University (HSU)',
+  date: 'September 2022 (Shahrivar 1401)',
+  coAuthor: 'Sina Akef Golmakan',
+  supervisor: 'Dr. Abbas Ehsani Seresht',
+  gpa: '3.58 / 4.00',
+  summary:
+    'Designed, fabricated, and benchmarked miniature crawling mechanisms to overcome passive locomotion limits in capsule endoscopy. Evaluated an ERM coin-vibration capsule (30 × 13 mm) with wire-retracted legs against four single-motor worm-gear + timing-belt crawler generations (SLA resin housing 48.5 × 21 mm, ZGA12 50/80 rpm geared DC motor). Transitioning from a single-start ISO Pitch-2 steel worm to a custom 4-start Pitch-8 Teflon worm paired with a Pitch-2 timing belt boosted 30 cm traversal speed by 4.56× (from 62.0 s down to 13.6 s at 12V) while successfully climbing vertical pipes and 90° bends.',
+  speedBenchmarks: [
+    {
+      label: 'Prototype 1 · Pitch-2 Belt + Pitch-2 Worm (1-Start)',
+      timeSec: 62.0,
+      display: '1:02.0 (62.0 s)',
+      note: 'Baseline @ 12V, 30 cm × Ø3.5 cm pipe',
+    },
+    {
+      label: 'Prototype 3 · Pitch-3 Belt + Pitch-6 Worm (2-Start)',
+      timeSec: 16.6,
+      display: '0:16.6 (16.6 s)',
+      note: '3.73× faster, but oversized 14 cm belt loop',
+    },
+    {
+      label: 'Prototype 4 (Winner) · Pitch-2 Belt + Pitch-8 Worm (4-Start)',
+      timeSec: 13.6,
+      display: '0:13.6 (13.6 s)',
+      note: '4.56× faster · Compact 48.5 × 21 mm body · Vertical & 90° bends',
+      winner: true,
+    },
+  ],
+  designMatrix: [
+    { name: 'ERM Vibration-Leg Capsule (30 × 13 mm)', cost: 9, simplicity: 3, speed: 1, maneuver: 3, efficiency: 1, conditions: 2, total: 19 },
+    { name: 'Worm-Gear + Pitch-2 Belt (1-Start)', cost: 5, simplicity: 8, speed: 3, maneuver: 9, efficiency: 8, conditions: 7, total: 40 },
+    { name: 'Worm-Gear + Pitch-8 Belt (1-Start)', cost: 3, simplicity: 5, speed: 6, maneuver: 2, efficiency: 1, conditions: 6, total: 23 },
+    { name: 'Worm-Gear + Pitch-3 Belt + Pitch-6 (2-Start)', cost: 6, simplicity: 7, speed: 8, maneuver: 6, efficiency: 6, conditions: 7, total: 34 },
+    { name: 'Worm-Gear + Pitch-2 Belt + Pitch-8 (4-Start)', cost: 5, simplicity: 7, speed: 10, maneuver: 9, efficiency: 9, conditions: 7, total: 47, winner: true },
+  ],
+  videos: [
+    { label: 'Appendix 1 · Voltage Sweep (6V–12V, 20 cm)', url: 'https://uupload.ir/view/1_zaxa.mp4' },
+    { label: 'Appendix 2 · Vertical & 90° Curved Pipe Test', url: 'https://uupload.ir/view/2_qid3.mp4' },
+    { label: 'Appendix 3 · 30 cm Speed Comparison (12V)', url: 'https://uupload.ir/view/3_iqdb.mp4' },
+  ],
+};
